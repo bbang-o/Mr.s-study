@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>공인중개사 6과목 합격노트</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE8;
+    --ink: #1C1B18;
+    --ink-2: #5C5952;
+    --ink-3: #8E8A80;
+    --border: #E5E0D5;
+    --navy: #1E40AF;
+    --navy-soft: #EFF4FF;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --green: #16A34A;
+    --green-soft: #F0FDF4;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --shadow: 0 2px 10px rgba(28, 27, 24, 0.05);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2EFE9;
+      --ink-2: #A6A39B;
+      --ink-3: #706D66;
+      --border: #2C313A;
+      --navy: #60A5FA;
+      --navy-soft: rgba(96, 165, 250, 0.14);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 16px calc(96px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .brand { min-width: 0; }
+
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+  }
+
+  .brand-title {
+    margin: 2px 0 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .dday-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .dday-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  /* Nav Tabs (6 tabs) */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex: 1 0 auto;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .badge.navy { background: var(--navy-soft); color: var(--navy); }
+  .badge.red { background: var(--red-soft); color: var(--red); }
+  .badge.green { background: var(--green-soft); color: var(--green); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+  /* Horizontal scroll chips */
+  .chip-row {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Subject Grid */
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (min-width: 680px) {
+    .subject-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .subj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s;
+    min-width: 0;
+  }
+  .subj-card:active { transform: scale(0.98); }
+
+  .subj-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .subj-round {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+
+  .subj-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 7px;
+  }
+
+  .prog-green { background: var(--green); height: 100%; transition: width 0.25s; }
+  .prog-red { background: var(--red); height: 100%; transition: width 0.25s; }
+
+  .subj-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Grass Heatmap */
+  .grass-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .grass-grid {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .grass-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--surface-2);
+  }
+  .grass-cell.l1 { background: #BBF7D0; }
+  .grass-cell.l2 { background: #4ADE80; }
+  .grass-cell.l3 { background: #16A34A; }
+  @media (prefers-color-scheme: dark) {
+    .grass-cell.l1 { background: rgba(74, 222, 128, 0.25); }
+    .grass-cell.l2 { background: rgba(74, 222, 128, 0.55); }
+    .grass-cell.l3 { background: #22C55E; }
+  }
+  .grass-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-2);
+    gap: 8px;
+  }
+
+  /* Question Cards (5-choice & OX) */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-card.status-wrong { border-left: 4px solid var(--red); }
+  .q-card.status-correct { border-left: 4px solid var(--green); }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .star-btn {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    color: var(--ink-3);
+  }
+  .star-btn.starred { color: var(--amber); }
+
+  .q-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 14px;
+    font-weight: 600;
+    white-space: pre-line;
+  }
+
+  .choices-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .choice-btn:active { transform: scale(0.99); }
+
+  .choice-num {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .choice-btn.picked-right {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--ink);
+  }
+  .choice-btn.picked-right .choice-num { color: var(--green); }
+
+  .choice-btn.picked-wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--ink);
+  }
+  .choice-btn.picked-wrong .choice-num { color: var(--red); }
+
+  .ox-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .ox-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .ox-btn.picked-right {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .ox-btn.picked-wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    display: none;
+  }
+  .explain-box.open { display: block; }
+
+  .explain-ans {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .explain-text {
+    white-space: pre-line;
+    color: var(--ink-2);
+  }
+
+  .ask-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  /* Flashcards with Hackers-style mnemonic badge */
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+
+  .fc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fc-front-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .fc-code {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .fc-q {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .fc-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .fc-back {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    display: none;
+  }
+  .flashcard.flipped .fc-back { display: block; }
+  .flashcard.flipped .fc-hint { display: none; }
+
+  .fc-a {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 12px;
+    white-space: pre-line;
+  }
+
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mini-btn.done {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Summary Accordion */
+  .acc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .acc-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 16px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .acc-body {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    border-top: 1px solid var(--border);
+  }
+  .acc-item.open .acc-body { display: block; }
+
+  .sum-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+  .sum-table th, .sum-table td {
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+  }
+  .sum-table th {
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .sum-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+  }
+  .sum-list li { margin-bottom: 6px; }
+  .sum-list strong { color: var(--ink); }
+
+  .dday-editor {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dday-editor.open { display: flex; }
+  .dday-input {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--ink-3);
+    font-size: 14px;
+  }
+
+  .quick-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .primary-btn {
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .secondary-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Terms Dictionary */
+  .term-search-wrap {
+    margin-bottom: 10px;
+  }
+  .term-search {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    outline: none;
+    box-shadow: var(--shadow);
+  }
+  .term-search:focus {
+    border-color: var(--navy);
+  }
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .term-card.is-revised {
+    border-left: 4px solid var(--navy);
+  }
+  .term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .term-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .term-law {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .term-def {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 10px;
+  }
+  .rev-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rev-box {
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .rev-before {
+    background: var(--red-soft);
+    color: var(--ink);
+  }
+  .rev-after {
+    background: var(--green-soft);
+    color: var(--ink);
+  }
+  .term-point {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .dict-hero {
+    text-align: center;
+    padding: 8px 4px 16px;
+  }
+  .dict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .dict-hero-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .dict-hero-sub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .dict-filter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .chip-wrap .chip.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .dict-count-line {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 2px 10px;
+  }
+  .dict-count-num {
+    color: var(--navy);
+  }
+  .term-cat {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  /* Audio Player */
+  .audio-player-card {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(30,64,175,0.06));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .audio-now-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .audio-now-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .audio-now-sub {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+  }
+  .audio-seek-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .audio-seek {
+    flex: 1;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+  .audio-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    min-width: 78px;
+    text-align: right;
+  }
+  .audio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .audio-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .audio-ctrl-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .audio-play-main {
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .audio-opts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .audio-track-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .audio-track-card.playing {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .audio-track-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .audio-track-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .audio-track-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 2px;
+  }
+  .audio-track-desc {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .audio-script-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    white-space: pre-line;
+  }
+  .audio-script-box.open { display: block; }
+
+  /* ===== 38회 쏙쏙노트 ===== */
+  #panel-ssok {
+    --ssok-fs: 15px;
+    --ssok-concl-bg: #FCE4E1;
+    --ssok-concl-fg: #7F2B24;
+    --ssok-num-bg: #E3E9FB;
+    --ssok-num-fg: #2A3F8F;
+    --ssok-line: #1E2430;
+    --ssok-chip-active-bg: #1F2633;
+    --ssok-chip-active-fg: #FFFFFF;
+    --ssok-hide-border: #8B3A2E;
+    --ssok-hide-active-bg: #FCE4E1;
+  }
+  @media (prefers-color-scheme: dark) {
+    #panel-ssok {
+      --ssok-concl-bg: rgba(248, 113, 113, 0.22);
+      --ssok-concl-fg: #FCA5A5;
+      --ssok-num-bg: rgba(96, 165, 250, 0.2);
+      --ssok-num-fg: #93C5FD;
+      --ssok-line: #E5E7EB;
+      --ssok-chip-active-bg: #60A5FA;
+      --ssok-chip-active-fg: #0B1220;
+      --ssok-hide-border: #FCA5A5;
+      --ssok-hide-active-bg: rgba(248, 113, 113, 0.18);
+    }
+  }
+  .ssok-top { margin-bottom: 4px; }
+  .ssok-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ssok-title {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .ssok-dday {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ssok-chip-active-bg);
+    color: var(--ssok-chip-active-fg);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .ssok-total {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ssok-collapse-btn {
+    margin-left: auto;
+    border: 2px solid var(--ssok-line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 4px 8px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  @media (max-width: 370px) {
+    .ssok-chip-name { font-size: 11.5px; }
+    .ssok-chip-cnt { font-size: 10px; }
+    .ssok-seg button, .ssok-hide-btn { padding: 6px 7px; font-size: 12px; }
+  }
+  .ssok-chips {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 9px;
+    min-width: 0;
+  }
+  .ssok-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 10px;
+    padding: 6px 1px 5px;
+    min-height: 46px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ssok-chip-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .ssok-chip-cnt { font-size: 10.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ssok-chip.active { background: var(--ssok-chip-active-bg); border-color: var(--ssok-chip-active-bg); color: var(--ssok-chip-active-fg); }
+  .ssok-chip.active .ssok-chip-cnt { color: inherit; opacity: 0.85; }
+  .ssok-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ssok-seg {
+    display: inline-flex;
+    border: 2px solid var(--ssok-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .ssok-seg button {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 9px;
+    min-height: 36px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ssok-seg button + button { border-left: 1.5px solid var(--ssok-line); }
+  .ssok-seg button.active { background: var(--ssok-line); color: var(--surface); }
+  @media (prefers-color-scheme: dark) { .ssok-seg button.active { color: #0B1220; } }
+  .ssok-hide-btn {
+    border: 2px solid var(--ssok-hide-border);
+    background: var(--surface);
+    color: var(--ssok-hide-border);
+    border-radius: 10px;
+    padding: 6px 9px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ssok-hide-btn.active { background: var(--ssok-hide-active-bg); }
+  .ssok-fonts { margin-left: auto; display: flex; gap: 4px; }
+  .ssok-font-btn {
+    border: 2px solid var(--ssok-line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 5px 8px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #panel-ssok.ssok-collapsed .ssok-body { display: none; }
+  .ssok-list { margin-top: 4px; }
+  .ssok-topic {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 4px 7px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .ssok-topic-name { font-size: 15px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); min-width: 0; }
+  .ssok-topic-cnt { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .ssok-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 9px 9px 6px;
+    margin-bottom: 7px;
+    box-shadow: var(--shadow);
+    min-height: 48px;
+  }
+  .ssok-idx {
+    flex: 0 0 24px;
+    width: 24px;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .ssok-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--ssok-fs);
+    line-height: 1.7;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .ssok-full { font-size: var(--ssok-fs); line-height: 1.7; color: var(--ink); }
+  .ssok-u {
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .ssok-c {
+    background: var(--ssok-concl-bg);
+    color: var(--ssok-concl-fg);
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .ssok-n {
+    background: var(--ssok-num-bg);
+    color: var(--ssok-num-fg);
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .ssok-list.hide-concl .ssok-c:not(.revealed) {
+    background: var(--surface-2);
+    color: transparent;
+    filter: blur(5px);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ssok-known-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ssok-card.known .ssok-known-btn {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+
+  /* Unit Questions (단원별 문제) */
+  .unit-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 0 2px 10px;
+  }
+  .unit-summary strong { color: var(--ink); }
+  .unit-list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 4px 2px 10px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .unit-list-head strong { color: var(--ink); font-size: 14.5px; }
+  .unit-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: transform 0.1s;
+  }
+  .unit-card:active { transform: scale(0.99); }
+  .unit-card.done-today { border-color: var(--green); }
+  .unit-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .unit-card-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .unit-no {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .unit-card-name {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .unit-card-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin: 0 0 9px;
+    line-height: 1.45;
+  }
+  .unit-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
+  }
+  .unit-back-btn {
+    margin-bottom: 10px;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+  .unit-head-sub {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .unit-lock-box {
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .unit-lock-box small {
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .unit-past-toggle {
+    width: 100%;
+    min-height: 44px;
+    margin: 4px 0 12px;
+    font-size: 13px;
+  }
+  .choice-btn:disabled { opacity: 1; cursor: default; }
+  .choice-btn:disabled:active { transform: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-kicker">제28~37회 단원별 기출 · 기출 30제 · OX 15제 · 해커스 암기코드</div>
+      <h1 class="brand-title">공인중개사 6과목 합격노트</h1>
+    </div>
+    <button type="button" class="dday-pill" id="ddayBtn" title="시험일 변경">
+      <span>시험</span>
+      <span class="dday-num" id="ddayText">D-...</span>
+    </button>
+  </header>
+
+  <div class="dday-editor" id="ddayEditor">
+    <span style="font-size:13px;font-weight:600;">목표 시험일 설정</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="date" id="ddayInput" class="dday-input">
+      <button type="button" class="primary-btn" id="ddaySave">저장</button>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" role="tablist">
+    <button type="button" class="nav-btn" data-tab="roadmap">로드맵</button>
+    <button type="button" class="nav-btn active" data-tab="home">오늘 · 현황</button>
+    <button type="button" class="nav-btn" data-tab="ssok">쏙쏙노트</button>
+    <button type="button" class="nav-btn" data-tab="quiz">기출 30제</button>
+    <button type="button" class="nav-btn" data-tab="unit">단원별 문제</button>
+    <button type="button" class="nav-btn" data-tab="ox">OX 15제</button>
+    <button type="button" class="nav-btn" data-tab="revisions">최신개정</button>
+    <button type="button" class="nav-btn" data-tab="terms">용어사전</button>
+    <button type="button" class="nav-btn" data-tab="audio">암기음성</button>
+    <button type="button" class="nav-btn" data-tab="memo">암기코드</button>
+    <button type="button" class="nav-btn" data-tab="summary">핵심요약</button>
+  </nav>
+
+  <!-- ROADMAP PANEL -->
+  <section class="panel" id="panel-roadmap">
+    <div class="dict-hero" style="padding-bottom:10px;">
+      <div class="dict-pill">🗺️ 공인중개사 합격 전체 지도</div>
+      <h2 class="dict-hero-title">한눈에 보는 6과목 공부 로드맵</h2>
+      <p class="dict-hero-sub">각 과목에서 무엇을 어떤 순서로 공부하는지 다이어그램으로 먼저 잡으면 암기가 훨씬 빨라져요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🧭 1차 · 2차 시험 구조 &amp; 학습 흐름</h2>
+        <span class="badge navy">평균 60점 · 과락 40점</span>
+      </div>
+      <svg viewBox="0 0 360 175" width="100%" style="display:block;height:auto;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--navy)"/>
+          </marker>
+        </defs>
+        <!-- 1차 Box -->
+        <rect x="6" y="8" width="166" height="72" rx="12" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.4"/>
+        <text x="89" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--navy)">1차 시험 (기초 뼈대)</text>
+        <text x="89" y="47" text-anchor="middle" font-size="10.5" fill="var(--ink)">• 부동산학개론 (40문)</text>
+        <text x="89" y="64" text-anchor="middle" font-size="10.5" fill="var(--ink)">• 민법·민사특별법 (40문)</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="174" y1="44" x2="186" y2="44" stroke="var(--navy)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- 2차 Box -->
+        <rect x="188" y="8" width="166" height="72" rx="12" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.4"/>
+        <text x="271" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">2차 시험 (실무·법령)</text>
+        <text x="271" y="45" text-anchor="middle" font-size="10" fill="var(--ink-2)">• 중개사법 (40) · 공법 (40)</text>
+        <text x="271" y="62" text-anchor="middle" font-size="10" fill="var(--ink-2)">• 공시법 (24) + 세법 (16)</text>
+
+        <!-- 4-step flow -->
+        <rect x="6" y="98" width="78" height="66" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="45" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="var(--navy)">STEP 1</text>
+        <text x="45" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">민법·학개론</text>
+        <text x="45" y="150" text-anchor="middle" font-size="9" fill="var(--ink-2)">용어·권리 이해</text>
+        <line x1="86" y1="131" x2="96" y2="131" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="98" y="98" width="78" height="66" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="137" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="var(--navy)">STEP 2</text>
+        <text x="137" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">중개·공시법</text>
+        <text x="137" y="150" text-anchor="middle" font-size="9" fill="var(--ink-2)">전략 고득점 과목</text>
+        <line x1="178" y1="131" x2="188" y2="131" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="190" y="98" width="78" height="66" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="229" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="var(--navy)">STEP 3</text>
+        <text x="229" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">공법·세법</text>
+        <text x="229" y="150" text-anchor="middle" font-size="9" fill="var(--ink-2)">체계도·숫자 암기</text>
+        <line x1="270" y1="131" x2="280" y2="131" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="282" y="98" width="72" height="66" rx="10" fill="var(--green-soft)" stroke="var(--green)"/>
+        <text x="318" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="var(--green)">STEP 4</text>
+        <text x="318" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">기출·OX</text>
+        <text x="318" y="150" text-anchor="middle" font-size="9" fill="var(--ink-2)">암기음성 무한회독</text>
+      </svg>
+    </div>
+
+    <div class="chip-row" id="roadmapSubjChips"></div>
+    <div id="roadmapList"></div>
+  </section>
+
+  <!-- HOME PANEL -->
+  <section class="panel active" id="panel-home">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📚 오늘의 과목별 학습 현황</h2>
+        <div style="display:flex;gap:6px;">
+          <span class="badge navy" id="totalProgressBadge">기출 0/30</span>
+          <span class="badge green" id="totalOxBadge">OX 0/15</span>
+        </div>
+      </div>
+      <div class="subject-grid" id="subjectGrid"></div>
+      <div class="quick-bar">
+        <button type="button" class="primary-btn" id="goUnitBtn">📚 단원별 문제</button>
+        <button type="button" class="primary-btn" id="goWrongBtn">🔴 기출 오답만</button>
+        <button type="button" class="secondary-btn" id="goOxBtn">⭕ OX 15제</button>
+        <button type="button" class="secondary-btn" id="goRevBtn">🆕 최신개정사항</button>
+        <button type="button" class="secondary-btn" id="goStarBtn">⭐ 별표 문제</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📌 오늘의 대표 기출 1문제</h2>
+        <span class="badge navy" id="dailySubjBadge"></span>
+      </div>
+      <div id="dailyBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🌱 공부 잔디 (최근 6주)</h2>
+        <span class="badge green" id="streakBadge">연속 0일</span>
+      </div>
+      <div class="grass-wrap">
+        <div class="grass-grid" id="grassGrid"></div>
+        <div class="grass-meta">
+          <span>문제를 풀거나 암기코드를 보면 오늘 잔디가 채워져요</span>
+          <span id="totalStudyDays">총 0일</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-CHOICE QUIZ PANEL -->
+  <section class="panel" id="panel-quiz">
+    <div class="chip-row" id="quizSubjChips"></div>
+    <div class="chip-row" id="quizFilterChips">
+      <button type="button" class="chip active" data-filter="all">전체</button>
+      <button type="button" class="chip" data-filter="todo">미풀이</button>
+      <button type="button" class="chip" data-filter="wrong">🔴 오답만</button>
+      <button type="button" class="chip" data-filter="correct">🟢 완료</button>
+      <button type="button" class="chip" data-filter="star">⭐ 별표</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- UNIT QUESTIONS PANEL -->
+  <section class="panel" id="panel-unit">
+    <div id="unitListView">
+      <div class="dict-hero" style="padding-bottom:10px;">
+        <div class="dict-pill">📚 단원별 기출문제 · 제28~37회 유형</div>
+        <h2 class="dict-hero-title">단원별 문제</h2>
+        <p class="dict-hero-sub">해커스 기본이론 목차 순서대로 과목 → 단원을 골라, 하루에 3문제씩 꾸준히 풀어 보세요. 날짜가 바뀌면 다음 3문제가 열려요.</p>
+      </div>
+      <div class="chip-row" id="unitSubjChips"></div>
+      <div class="unit-summary" id="unitSummary"></div>
+      <div class="unit-list-head" id="unitListHead"></div>
+      <div id="unitList"></div>
+    </div>
+    <div id="unitDetailView" style="display:none;">
+      <button type="button" class="chip unit-back-btn" id="unitBackBtn">← 단원 목록</button>
+      <div id="unitDetail"></div>
+    </div>
+  </section>
+
+  <!-- OX QUIZ PANEL -->
+  <section class="panel" id="panel-ox">
+    <div class="chip-row" id="oxSubjChips"></div>
+    <div class="chip-row" id="oxFilterChips">
+      <button type="button" class="chip active" data-oxfilter="all">전체</button>
+      <button type="button" class="chip" data-oxfilter="todo">미풀이</button>
+      <button type="button" class="chip" data-oxfilter="wrong">🔴 오답만</button>
+      <button type="button" class="chip" data-oxfilter="correct">🟢 완료</button>
+    </div>
+    <div id="oxList"></div>
+  </section>
+
+  <!-- REVISIONS PANEL -->
+  <section class="panel" id="panel-revisions">
+    <div class="chip-row" id="revSubjChips"></div>
+    <div id="revList"></div>
+  </section>
+
+  <!-- SSOK NOTE PANEL -->
+  <section class="panel" id="panel-ssok">
+    <div class="ssok-top">
+      <div class="ssok-head">
+        <h2 class="ssok-title">38회 쏙쏙노트</h2>
+        <span class="ssok-dday" id="ssokDday">D-…</span>
+        <span class="ssok-total" id="ssokTotal">전과목 0 / 1653 체크</span>
+        <button type="button" class="ssok-collapse-btn" id="ssokCollapseBtn">접기 ▲</button>
+      </div>
+      <div class="ssok-chips" id="ssokSubjChips"></div>
+      <div class="ssok-controls">
+        <div class="ssok-seg" id="ssokModeSeg">
+          <button type="button" data-ssok-mode="line" class="active">쏙 한줄</button>
+          <button type="button" data-ssok-mode="full">원문</button>
+        </div>
+        <button type="button" class="ssok-hide-btn" id="ssokHideBtn" aria-pressed="false">결론 가리기</button>
+        <div class="ssok-seg" id="ssokFilterSeg">
+          <button type="button" data-ssok-filter="all" class="active">전체</button>
+          <button type="button" data-ssok-filter="unknown">모르는 것만</button>
+          <button type="button" data-ssok-filter="num">숫자만</button>
+        </div>
+        <div class="ssok-fonts">
+          <button type="button" class="ssok-font-btn" id="ssokFontDown" aria-label="글자 작게">가-</button>
+          <button type="button" class="ssok-font-btn" id="ssokFontUp" aria-label="글자 크게">가+</button>
+        </div>
+      </div>
+    </div>
+    <div class="ssok-body">
+      <div class="ssok-list" id="ssokList"></div>
+    </div>
+  </section>
+
+  <!-- TERMS DICTIONARY PANEL -->
+  <section class="panel" id="panel-terms">
+    <div class="dict-hero">
+      <div class="dict-pill">📖 2027 공인중개사 지식백과</div>
+      <h2 class="dict-hero-title">공인중개사 핵심 용어 &amp; 개념사전 240선</h2>
+      <p class="dict-hero-sub">핵심 정의, 2026.12 최신 개정 비교, 💡 합격팁을 구조화하여 제공하는 지식사전입니다.</p>
+    </div>
+    <div class="dict-filter-card">
+      <input type="search" id="termSearchInput" class="term-search" placeholder="🔍 찾으시는 개념이나 법률 용어를 검색하세요">
+      <div class="chip-wrap" id="termSubjChips"></div>
+    </div>
+    <div class="dict-count-line">전체 핵심 개념: <span class="dict-count-num" id="dictCountNum">240선</span></div>
+    <div id="termsList"></div>
+  </section>
+
+  <!-- AUDIO STUDY PANEL -->
+  <section class="panel" id="panel-audio">
+    <div class="dict-hero" style="padding-bottom:10px;">
+      <div class="dict-pill">🎧 이어폰 암기음성 · 전 과목 28트랙</div>
+      <h2 class="dict-hero-title">전 과목 단원별 핵심 암기음성</h2>
+      <p class="dict-hero-sub">6과목 전 단원을 각각 4~7분대 음성으로 세분화했어요. 과목을 고르고 이어폰으로 편하게 들어보세요.</p>
+    </div>
+
+    <div class="audio-player-card">
+      <div class="audio-now-label" id="audioNowLabel">🎧 재생 대기 중</div>
+      <h3 class="audio-now-title" id="audioNowTitle">학개론 1단원 · 부동산학 총론</h3>
+      <p class="audio-now-sub" id="audioNowSub">복합개념 · 후보지/이행지 · 법지/빈지 · 자연적 특성 · 정착물 (06:18)</p>
+      <div class="audio-seek-row">
+        <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0">
+        <span class="audio-time" id="audioTime">00:00 / 00:00</span>
+      </div>
+      <div class="audio-controls">
+        <div class="audio-btn-group">
+          <button type="button" class="audio-ctrl-btn" id="audioPrevBtn">⏮ 이전</button>
+          <button type="button" class="audio-play-main" id="audioPlayBtn">▶ 재생</button>
+          <button type="button" class="audio-ctrl-btn" id="audioNextBtn">다음 ⏭</button>
+        </div>
+        <button type="button" class="chip active" id="audioAutoNextBtn">🔁 6과목 연속재생 ON</button>
+      </div>
+      <div class="audio-opts" id="audioSpeedChips">
+        <button type="button" class="chip" data-rate="0.8">0.8x</button>
+        <button type="button" class="chip active" data-rate="1">1.0x 보통</button>
+        <button type="button" class="chip" data-rate="1.2">1.2x</button>
+        <button type="button" class="chip" data-rate="1.5">1.5x 빠르게</button>
+      </div>
+      <audio id="audioPlayer" playsinline preload="metadata"></audio>
+    </div>
+
+    <div class="chip-row" id="audioSubjChips"></div>
+    <div id="audioTrackList"></div>
+  </section>
+
+  <!-- MEMO FLASHCARD PANEL -->
+  <section class="panel" id="panel-memo">
+    <div class="chip-row" id="memoSubjChips"></div>
+    <div id="memoList"></div>
+  </section>
+
+  <!-- SUMMARY PANEL -->
+  <section class="panel" id="panel-summary">
+    <div id="summaryList"></div>
+    <div class="card" style="text-align:center;">
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-2);">
+        오늘 기출 30제 + OX 15제를 다 풀었거나 새로운 기출 세트를 받고 싶을 때 눌러 주세요!
+      </p>
+      <a class="ask-link" style="margin-top:0;" href="prompt:공인중개사 6과목 합격노트에 내일 풀 새로운 기출 30문제와 OX 15문제를 업데이트해 줘">🔄 새로운 기출·OX 세트 요청하기 →</a>
+    </div>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="unit_questions.js"></script>
+<script src="terms.js"></script>
+<script src="terms2.js"></script>
+<script src="memos.js"></script>
+<script src="ssok_hak.js"></script>
+<script src="ssok_min.js"></script>
+<script src="ssok_jung.js"></script>
+<script src="ssok_gong.js"></script>
+<script src="ssok_si.js"></script>
+<script src="ssok_se.js"></script>
+<script>
+const CIRCLED = ['①', '②', '③', '④', '⑤'];
+
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+// 5-choice state
+const getQState = (id) => localStorage.getItem('q5_' + id);
+const setQState = (id, val) => {
+  localStorage.setItem('q5_' + id, val);
+  markGrassToday();
+};
+const getQPick = (id) => localStorage.getItem('q5p_' + id);
+const setQPick = (id, idx) => localStorage.setItem('q5p_' + id, String(idx));
+
+// OX state
+const getOxState = (id) => localStorage.getItem('ox_' + id);
+const setOxState = (id, val) => {
+  localStorage.setItem('ox_' + id, val);
+  markGrassToday();
+};
+const getOxPick = (id) => localStorage.getItem('oxp_' + id);
+const setOxPick = (id, val) => localStorage.setItem('oxp_' + id, val);
+
+const isStarred = (id) => localStorage.getItem('star5_' + id) === '1';
+const toggleStar = (id) => {
+  if (isStarred(id)) localStorage.removeItem('star5_' + id);
+  else localStorage.setItem('star5_' + id, '1');
+};
+const isMemoDone = (id) => localStorage.getItem('memo5_' + id) === '1';
+const toggleMemo = (id) => {
+  if (isMemoDone(id)) localStorage.removeItem('memo5_' + id);
+  else {
+    localStorage.setItem('memo5_' + id, '1');
+    markGrassToday();
+  }
+};
+
+function markGrassToday() {
+  const key = 'grass_' + todayStr();
+  const prev = parseInt(localStorage.getItem(key) || '0', 10);
+  localStorage.setItem(key, String(prev + 1));
+}
+
+function getTargetDate() {
+  return localStorage.getItem('dday_date') || '2027-10-30';
+}
+
+function getDdayDate() {
+  return getTargetDate();
+}
+
+function ddayLabel() {
+  const target = getDdayDate();
+  const now = new Date();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const parts = target.split('-').map(Number);
+  const t1 = new Date(parts[0], parts[1] - 1, parts[2]);
+  const diff = Math.round((t1 - t0) / 86400000);
+  if (diff > 0) return `D-${diff}`;
+  if (diff === 0) return 'D-DAY';
+  return `D+${Math.abs(diff)}`;
+}
+
+function renderDday() {
+  const target = getTargetDate();
+  const el = document.getElementById('ddayText');
+  if (el) el.textContent = ddayLabel();
+  const ssokDday = document.getElementById('ssokDday');
+  if (ssokDday) ssokDday.textContent = ddayLabel();
+  document.getElementById('ddayInput').value = target;
+}
+
+document.getElementById('ddayBtn').addEventListener('click', () => {
+  document.getElementById('ddayEditor').classList.toggle('open');
+});
+document.getElementById('ddaySave').addEventListener('click', () => {
+  const val = document.getElementById('ddayInput').value;
+  if (val) {
+    localStorage.setItem('dday_date', val);
+    renderDday();
+    document.getElementById('ddayEditor').classList.remove('open');
+  }
+});
+
+let activeTab = sessionStorage.getItem('activeTab') || 'home';
+let quizSubj = sessionStorage.getItem('quizSubj') || 'hak';
+let quizFilter = sessionStorage.getItem('quizFilter') || 'all';
+let oxSubj = sessionStorage.getItem('oxSubj') || 'hak';
+let oxFilter = sessionStorage.getItem('oxFilter') || 'all';
+let memoSubj = sessionStorage.getItem('memoSubj') || 'all';
+let revSubj = sessionStorage.getItem('revSubj') || 'all';
+let termSubj = sessionStorage.getItem('termSubj') || 'all';
+let termRevOnly = sessionStorage.getItem('termRevOnly') || 'all';
+let termQuery = '';
+
+function switchTab(tab) {
+  activeTab = tab;
+  sessionStorage.setItem('activeTab', tab);
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  renderAll();
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function renderHome() {
+  let totalDone = 0;
+  let totalOxDone = 0;
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = SUBJECTS.map(s => {
+    const qs = QUESTIONS.filter(q => q.subj === s.id);
+    const oxs = OX_QUESTIONS.filter(q => q.subj === s.id);
+    const cCount = qs.filter(q => getQState(q.id) === 'correct').length;
+    const wCount = qs.filter(q => getQState(q.id) === 'wrong').length;
+    const oxC = oxs.filter(q => getOxState(q.id) === 'correct').length;
+    totalDone += cCount;
+    totalOxDone += oxC;
+    const cPct = (cCount / qs.length) * 100;
+    const wPct = (wCount / qs.length) * 100;
+    return `
+      <button type="button" class="subj-card" data-go-subj="${s.id}">
+        <div class="subj-top">
+          <span class="subj-round">${s.round}</span>
+          ${wCount > 0 ? `<span class="badge red">오답 ${wCount}</span>` : (cCount === qs.length ? '<span class="badge green">완료</span>' : '')}
+        </div>
+        <div class="subj-name">${s.short}</div>
+        <div class="progress-track">
+          <div class="prog-green" style="width:${cPct}%"></div>
+          <div class="prog-red" style="width:${wPct}%"></div>
+        </div>
+        <div class="subj-stats">
+          <span>기출 ${cCount}/${qs.length}</span>
+          <span>OX ${oxC}/${oxs.length}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('totalProgressBadge').textContent = `기출 ${totalDone}/${QUESTIONS.length}`;
+  document.getElementById('totalOxBadge').textContent = `OX ${totalOxDone}/${OX_QUESTIONS.length}`;
+
+  grid.querySelectorAll('.subj-card').forEach(card => {
+    card.addEventListener('click', () => {
+      quizSubj = card.dataset.goSubj;
+      quizFilter = 'all';
+      sessionStorage.setItem('quizSubj', quizSubj);
+      sessionStorage.setItem('quizFilter', quizFilter);
+      switchTab('quiz');
+    });
+  });
+
+  // Daily 1 question
+  const now = new Date();
+  const daySeed = Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 86400000);
+  const dq = QUESTIONS[daySeed % QUESTIONS.length];
+  const subjObj = SUBJECTS.find(s => s.id === dq.subj);
+  document.getElementById('dailySubjBadge').textContent = subjObj.short;
+  document.getElementById('dailyBody').innerHTML = renderQuestionHTML(dq, true);
+  bindQuestionEvents(document.getElementById('dailyBody'));
+
+  // Grass 42 days
+  const grassEl = document.getElementById('grassGrid');
+  let cells = '';
+  let studyDays = 0;
+  let streak = 0;
+  let streakBroken = false;
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  for (let i = 41; i >= 0; i--) {
+    const d = new Date(base.getTime() - i * 86400000);
+    const key = `grass_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const cnt = parseInt(localStorage.getItem(key) || '0', 10);
+    let cls = '';
+    if (cnt >= 5) cls = 'l3';
+    else if (cnt >= 2) cls = 'l2';
+    else if (cnt >= 1) cls = 'l1';
+    if (cnt > 0) studyDays++;
+    cells += `<div class="grass-cell ${cls}" title="${key.replace('grass_', '')}: ${cnt}회"></div>`;
+  }
+
+  for (let i = 0; i < 60; i++) {
+    const d = new Date(base.getTime() - i * 86400000);
+    const key = `grass_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const cnt = parseInt(localStorage.getItem(key) || '0', 10);
+    if (cnt > 0) {
+      if (!streakBroken) streak++;
+    } else {
+      if (i > 0) streakBroken = true;
+    }
+  }
+
+  grassEl.innerHTML = cells;
+  document.getElementById('streakBadge').textContent = `연속 ${streak}일`;
+  document.getElementById('totalStudyDays').textContent = `최근 6주 중 ${studyDays}일 학습`;
+}
+
+document.getElementById('goWrongBtn').addEventListener('click', () => {
+  quizSubj = 'all';
+  quizFilter = 'wrong';
+  sessionStorage.setItem('quizSubj', quizSubj);
+  sessionStorage.setItem('quizFilter', quizFilter);
+  switchTab('quiz');
+});
+
+document.getElementById('goOxBtn').addEventListener('click', () => {
+  switchTab('ox');
+});
+
+document.getElementById('goStarBtn').addEventListener('click', () => {
+  quizSubj = 'all';
+  quizFilter = 'star';
+  sessionStorage.setItem('quizSubj', quizSubj);
+  sessionStorage.setItem('quizFilter', quizFilter);
+  switchTab('quiz');
+});
+
+// 5-Choice Question Renderer
+function renderQuestionHTML(q, compact = false, num = null) {
+  const state = getQState(q.id);
+  const picked = getQPick(q.id);
+  const pickedIdx = picked !== null ? parseInt(picked, 10) : null;
+  const starred = isStarred(q.id);
+  const subjName = SUBJECTS.find(s => s.id === q.subj).short;
+  const statusCls = state === 'wrong' ? 'status-wrong' : (state === 'correct' ? 'status-correct' : '');
+  const statusBadge = state === 'wrong'
+    ? '<span class="badge red">🔴 오답</span>'
+    : (state === 'correct' ? '<span class="badge green">🟢 완료</span>' : '<span class="badge">미풀이</span>');
+
+  const isAnswered = state === 'correct' || state === 'wrong';
+
+  const choicesHTML = q.choices.map((c, idx) => {
+    let cls = 'choice-btn';
+    if (isAnswered) {
+      if (idx === q.ans) cls += ' picked-right';
+      else if (pickedIdx === idx && idx !== q.ans) cls += ' picked-wrong';
+    }
+    return `
+      <button type="button" class="${cls}" data-pick="${idx}">
+        <span class="choice-num">${CIRCLED[idx]}</span>
+        <span>${c}</span>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="${compact ? '' : 'q-card ' + statusCls}" data-qid="${q.id}">
+      ${compact ? '' : `
+      <div class="q-meta">
+        <div class="q-tags">
+          ${num !== null ? `<span class="badge navy">${num}번</span>` : ''}
+          <span class="badge">${subjName}</span>
+          <span class="badge">${q.year}</span>
+          <span class="badge">${q.tag}</span>
+          ${statusBadge}
+        </div>
+        <button type="button" class="star-btn ${starred ? 'starred' : ''}" data-star="${q.id}" aria-label="별표">${starred ? '★' : '☆'}</button>
+      </div>`}
+      <p class="q-text">${q.q}</p>
+      <div class="choices-col">${choicesHTML}</div>
+      <div class="explain-box ${isAnswered ? 'open' : ''}">
+        <div class="explain-ans">
+          <span class="exp-result" style="color:${state === 'correct' ? 'var(--green)' : (state === 'wrong' ? 'var(--red)' : '')}">
+            ${state === 'correct' ? '🟢 정답! 클리어' : (state === 'wrong' ? '🔴 오답! 복습에 추가됨' : '')}
+          </span>
+          <span>정답: ${CIRCLED[q.ans]}</span>
+        </div>
+        <div class="explain-text">${q.exp}</div>
+        <a class="ask-link" href="prompt:공인중개사 미니앱 '${subjName} - ${q.tag}' 문제(${q.year})에 대해 더 자세히 설명해 줘">💬 빵오에게 이 문제 더 물어보기 →</a>
+      </div>
+    </div>
+  `;
+}
+
+function bindQuestionEvents(container) {
+  container.querySelectorAll('[data-star]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggleStar(btn.dataset.star);
+      renderAll();
+    });
+  });
+
+  container.querySelectorAll('[data-qid]').forEach(card => {
+    const qid = card.dataset.qid;
+    const q = QUESTIONS.find(x => x.id === qid);
+    const expBox = card.querySelector('.explain-box');
+    const resSpan = card.querySelector('.exp-result');
+
+    card.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pick = parseInt(btn.dataset.pick, 10);
+        const isRight = pick === q.ans;
+        setQPick(qid, pick);
+        setQState(qid, isRight ? 'correct' : 'wrong');
+
+        card.querySelectorAll('.choice-btn').forEach((b, idx) => {
+          b.classList.remove('picked-right', 'picked-wrong');
+          if (idx === q.ans) b.classList.add('picked-right');
+          else if (idx === pick && !isRight) b.classList.add('picked-wrong');
+        });
+
+        resSpan.textContent = isRight ? '🟢 정답! 클리어' : '🔴 오답! 복습에 추가됨';
+        resSpan.style.color = isRight ? 'var(--green)' : 'var(--red)';
+        expBox.classList.add('open');
+
+        if (card.classList.contains('q-card')) {
+          card.classList.remove('status-wrong', 'status-correct');
+          card.classList.add(isRight ? 'status-correct' : 'status-wrong');
+        }
+        renderHomeStatsOnly();
+      });
+    });
+  });
+}
+
+function renderHomeStatsOnly() {
+  let totalDone = 0;
+  QUESTIONS.forEach(q => { if (getQState(q.id) === 'correct') totalDone++; });
+  const badge = document.getElementById('totalProgressBadge');
+  if (badge) badge.textContent = `기출 ${totalDone}/${QUESTIONS.length}`;
+
+  let oxDone = 0;
+  OX_QUESTIONS.forEach(q => { if (getOxState(q.id) === 'correct') oxDone++; });
+  const oxBadge = document.getElementById('totalOxBadge');
+  if (oxBadge) oxBadge.textContent = `OX ${oxDone}/${OX_QUESTIONS.length}`;
+}
+
+function renderQuiz() {
+  const subjRow = document.getElementById('quizSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${quizSubj === 'all' ? 'active' : ''}" data-s="all">전체 ${QUESTIONS.length}</button>` +
+    SUBJECTS.map(s => `<button type="button" class="chip ${quizSubj === s.id ? 'active' : ''}" data-s="${s.id}">${s.short} ${QUESTIONS.filter(q => q.subj === s.id).length}</button>`).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      quizSubj = c.dataset.s;
+      sessionStorage.setItem('quizSubj', quizSubj);
+      renderQuiz();
+    });
+  });
+
+  document.querySelectorAll('#quizFilterChips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.filter === quizFilter);
+    c.onclick = () => {
+      quizFilter = c.dataset.filter;
+      sessionStorage.setItem('quizFilter', quizFilter);
+      renderQuiz();
+    };
+  });
+
+  const filtered = QUESTIONS.filter(q => {
+    if (quizSubj !== 'all' && q.subj !== quizSubj) return false;
+    const st = getQState(q.id);
+    if (quizFilter === 'todo' && st) return false;
+    if (quizFilter === 'wrong' && st !== 'wrong') return false;
+    if (quizFilter === 'correct' && st !== 'correct') return false;
+    if (quizFilter === 'star' && !isStarred(q.id)) return false;
+    return true;
+  });
+
+  const listEl = document.getElementById('quizList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">해당하는 기출문제가 아직 없어요! 다른 필터를 눌러 보세요.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((q, i) => renderQuestionHTML(q, false, i + 1)).join('');
+  bindQuestionEvents(listEl);
+}
+
+// OX Panel Renderer
+function renderOx() {
+  const subjRow = document.getElementById('oxSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${oxSubj === 'all' ? 'active' : ''}" data-os="all">전체 ${OX_QUESTIONS.length}</button>` +
+    SUBJECTS.map(s => `<button type="button" class="chip ${oxSubj === s.id ? 'active' : ''}" data-os="${s.id}">${s.short} ${OX_QUESTIONS.filter(q => q.subj === s.id).length}</button>`).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      oxSubj = c.dataset.os;
+      sessionStorage.setItem('oxSubj', oxSubj);
+      renderOx();
+    });
+  });
+
+  document.querySelectorAll('#oxFilterChips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.oxfilter === oxFilter);
+    c.onclick = () => {
+      oxFilter = c.dataset.oxfilter;
+      sessionStorage.setItem('oxFilter', oxFilter);
+      renderOx();
+    };
+  });
+
+  const filtered = OX_QUESTIONS.filter(q => {
+    if (oxSubj !== 'all' && q.subj !== oxSubj) return false;
+    const st = getOxState(q.id);
+    if (oxFilter === 'todo' && st) return false;
+    if (oxFilter === 'wrong' && st !== 'wrong') return false;
+    if (oxFilter === 'correct' && st !== 'correct') return false;
+    return true;
+  });
+
+  const listEl = document.getElementById('oxList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">해당하는 OX 지문이 아직 없어요! 다른 필터를 눌러 보세요.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((q, i) => {
+    const st = getOxState(q.id);
+    const pick = getOxPick(q.id);
+    const subjName = SUBJECTS.find(s => s.id === q.subj).short;
+    const statusCls = st === 'wrong' ? 'status-wrong' : (st === 'correct' ? 'status-correct' : '');
+    const statusBadge = st === 'wrong'
+      ? '<span class="badge red">🔴 오답</span>'
+      : (st === 'correct' ? '<span class="badge green">🟢 완료</span>' : '<span class="badge">미풀이</span>');
+    const isAnswered = st === 'correct' || st === 'wrong';
+
+    const oCls = isAnswered ? (q.ans === 'O' ? 'picked-right' : (pick === 'O' ? 'picked-wrong' : '')) : '';
+    const xCls = isAnswered ? (q.ans === 'X' ? 'picked-right' : (pick === 'X' ? 'picked-wrong' : '')) : '';
+
+    return `
+      <div class="q-card ${statusCls}" data-oxqid="${q.id}">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge navy">OX ${i + 1}</span>
+            <span class="badge">${subjName}</span>
+            <span class="badge">${q.tag}</span>
+            ${statusBadge}
+          </div>
+        </div>
+        <p class="q-text">${q.q}</p>
+        <div class="ox-row">
+          <button type="button" class="ox-btn ${oCls}" data-oxpick="O">O</button>
+          <button type="button" class="ox-btn ${xCls}" data-oxpick="X">X</button>
+        </div>
+        <div class="explain-box ${isAnswered ? 'open' : ''}">
+          <div class="explain-ans">
+            <span class="exp-result" style="color:${st === 'correct' ? 'var(--green)' : (st === 'wrong' ? 'var(--red)' : '')}">
+              ${st === 'correct' ? '🟢 정답! 클리어' : (st === 'wrong' ? '🔴 오답! 복습에 추가됨' : '')}
+            </span>
+            <span>정답: ${q.ans}</span>
+          </div>
+          <div class="explain-text">${q.exp}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-oxqid]').forEach(card => {
+    const qid = card.dataset.oxqid;
+    const q = OX_QUESTIONS.find(x => x.id === qid);
+    const expBox = card.querySelector('.explain-box');
+    const resSpan = card.querySelector('.exp-result');
+
+    card.querySelectorAll('.ox-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pick = btn.dataset.oxpick;
+        const isRight = pick === q.ans;
+        setOxPick(qid, pick);
+        setOxState(qid, isRight ? 'correct' : 'wrong');
+
+        card.querySelectorAll('.ox-btn').forEach(b => {
+          const bp = b.dataset.oxpick;
+          b.classList.remove('picked-right', 'picked-wrong');
+          if (bp === q.ans) b.classList.add('picked-right');
+          else if (bp === pick && !isRight) b.classList.add('picked-wrong');
+        });
+
+        resSpan.textContent = isRight ? '🟢 정답! 클리어' : '🔴 오답! 복습에 추가됨';
+        resSpan.style.color = isRight ? 'var(--green)' : 'var(--red)';
+        expBox.classList.add('open');
+        card.classList.remove('status-wrong', 'status-correct');
+        card.classList.add(isRight ? 'status-correct' : 'status-wrong');
+        renderHomeStatsOnly();
+      });
+    });
+  });
+}
+
+// Memo Panel Renderer (해커스·박문각·에듀윌 두문자 암기코드)
+function renderMemo() {
+  const allMemos = (typeof MEMOS_DATA !== 'undefined' && MEMOS_DATA.length) ? MEMOS_DATA : MEMOS;
+  const subjRow = document.getElementById('memoSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${memoSubj === 'all' ? 'active' : ''}" data-ms="all">전체 ${allMemos.length}</button>` +
+    SUBJECTS.map(s => {
+      const cnt = allMemos.filter(m => m.subj === s.id).length;
+      return `<button type="button" class="chip ${memoSubj === s.id ? 'active' : ''}" data-ms="${s.id}">${s.short} ${cnt}</button>`;
+    }).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      memoSubj = c.dataset.ms;
+      sessionStorage.setItem('memoSubj', memoSubj);
+      renderMemo();
+    });
+  });
+
+  const items = allMemos.filter(m => memoSubj === 'all' || m.subj === memoSubj);
+  const listEl = document.getElementById('memoList');
+  listEl.innerHTML = items.map(m => {
+    const subjName = SUBJECTS.find(s => s.id === m.subj).short;
+    const done = isMemoDone(m.id);
+    const qText = m.front || m.q;
+    const aText = m.back || m.a;
+    return `
+      <div class="flashcard" data-mid="${m.id}">
+        <div class="fc-top">
+          <span class="fc-front-label">${subjName}${m.title ? ` · ${m.title}` : ''} ${done ? '· 🟢 암기완료' : ''}</span>
+          ${m.code ? `<span class="fc-code">🔑 ${m.code}</span>` : ''}
+        </div>
+        <p class="fc-q">${qText}</p>
+        <div class="fc-hint">탭해서 암기코드 풀이 보기</div>
+        <div class="fc-back">
+          <p class="fc-a">${aText}</p>
+          <button type="button" class="mini-btn ${done ? 'done' : ''}" data-memo-toggle="${m.id}">
+            ${done ? '✓ 암기 완료됨' : '암기 완료 체크'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.flashcard').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-memo-toggle]')) return;
+      card.classList.toggle('flipped');
+    });
+  });
+
+  listEl.querySelectorAll('[data-memo-toggle]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMemo(btn.dataset.memoToggle);
+      renderMemo();
+    });
+  });
+}
+
+function renderSummary() {
+  const el = document.getElementById('summaryList');
+  el.innerHTML = SUMMARIES.map((s, idx) => `
+    <div class="acc-item ${idx === 0 ? 'open' : ''}">
+      <button type="button" class="acc-btn">
+        <span>${s.title}</span>
+        <span>▾</span>
+      </button>
+      <div class="acc-body">${s.html}</div>
+    </div>
+  `).join('');
+
+  el.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+}
+
+const goRevBtn = document.getElementById('goRevBtn');
+if (goRevBtn) {
+  goRevBtn.addEventListener('click', () => switchTab('revisions'));
+}
+
+function renderRevisions() {
+  const subjRow = document.getElementById('revSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${revSubj === 'all' ? 'active' : ''}" data-rs="all">전체 ${REVISIONS.length}</button>` +
+    SUBJECTS.map(s => {
+      const cnt = REVISIONS.filter(r => r.subj === s.id).length;
+      return `<button type="button" class="chip ${revSubj === s.id ? 'active' : ''}" data-rs="${s.id}">${s.short} ${cnt}</button>`;
+    }).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      revSubj = c.dataset.rs;
+      sessionStorage.setItem('revSubj', revSubj);
+      renderRevisions();
+    });
+  });
+
+  const filtered = REVISIONS.filter(r => revSubj === 'all' || r.subj === r.subj && (revSubj === 'all' || r.subj === revSubj));
+  const listEl = document.getElementById('revList');
+  listEl.innerHTML = filtered.map(r => {
+    const subjName = SUBJECTS.find(s => s.id === r.subj).short;
+    return `
+      <div class="term-card is-revised">
+        <div class="term-head">
+          <div class="q-tags">
+            <span class="badge">${subjName}</span>
+            <span class="badge navy">🆕 ${r.date}</span>
+          </div>
+        </div>
+        <h3 class="term-title">${r.title}</h3>
+        <div class="term-law">📜 ${r.law}</div>
+        <div class="rev-compare">
+          <div class="rev-box rev-before"><strong>❌ 개정 전:</strong> ${r.before}</div>
+          <div class="rev-box rev-after"><strong>✅ 개정 후:</strong> ${r.after}</div>
+        </div>
+        <div class="term-point"><strong>💡 출제 포인트:</strong> ${r.point}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTerms() {
+  const dict = [
+    ...(typeof TERMS_DATA !== 'undefined' ? TERMS_DATA : TERMS),
+    ...(typeof TERMS_DATA_2 !== 'undefined' ? TERMS_DATA_2 : [])
+  ];
+  const subjRow = document.getElementById('termSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${termSubj === 'all' ? 'active' : ''}" data-ts="all">전체 (${dict.length})</button>` +
+    SUBJECTS.map(s => {
+      const cnt = dict.filter(t => t.subj === s.id).length;
+      return `<button type="button" class="chip ${termSubj === s.id ? 'active' : ''}" data-ts="${s.id}">${s.name} (${cnt})</button>`;
+    }).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      termSubj = c.dataset.ts;
+      sessionStorage.setItem('termSubj', termSubj);
+      renderTerms();
+    });
+  });
+
+  const q = termQuery.trim().toLowerCase();
+  const filtered = dict.filter(t => {
+    if (termSubj !== 'all' && t.subj !== termSubj) return false;
+    if (q) {
+      const hay = `${t.term} ${t.cat || ''} ${t.law} ${t.def} ${t.before || ''} ${t.after || ''} ${t.point || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const countEl = document.getElementById('dictCountNum');
+  if (countEl) countEl.textContent = `${filtered.length}선`;
+
+  const listEl = document.getElementById('termsList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">검색어에 맞는 용어가 없어요! 다른 키워드로 찾아보세요.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(t => {
+    const subjName = SUBJECTS.find(s => s.id === t.subj).name;
+    return `
+      <div class="term-card ${t.revised ? 'is-revised' : ''}">
+        <div class="term-head">
+          <div class="q-tags">
+            <span class="badge navy">${subjName}</span>
+            ${t.revised ? `<span class="badge green">🆕 ${t.revised}</span>` : ''}
+          </div>
+          ${t.cat ? `<span class="term-cat">${t.cat}</span>` : ''}
+        </div>
+        <h3 class="term-title">${t.term}</h3>
+        <div class="term-law">📜 ${t.law}</div>
+        <p class="term-def">${t.def}</p>
+        ${t.revised ? `
+          <div class="rev-compare">
+            ${t.before ? `<div class="rev-box rev-before"><strong>❌ 개정 전:</strong> ${t.before}</div>` : ''}
+            ${t.after ? `<div class="rev-box rev-after"><strong>✅ 개정 후:</strong> ${t.after}</div>` : ''}
+          </div>
+        ` : ''}
+        ${t.point ? `<div class="term-point"><strong>💡 합격팁:</strong> ${t.point}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+const termSearchEl = document.getElementById('termSearchInput');
+if (termSearchEl) {
+  termSearchEl.addEventListener('input', (e) => {
+    termQuery = e.target.value;
+    renderTerms();
+  });
+}
+
+// ==================== 38회 쏙쏙노트 ====================
+const SSOK_SUBJECTS = [
+  { id: 'hak', short: '학개론' },
+  { id: 'min', short: '민법' },
+  { id: 'jung', short: '중개사법' },
+  { id: 'gong', short: '공법' },
+  { id: 'si', short: '공시법' },
+  { id: 'se', short: '세법' }
+];
+const ssokData = (typeof window.SSOK_DATA !== 'undefined' && window.SSOK_DATA) ? window.SSOK_DATA : {};
+let ssokSubj = sessionStorage.getItem('ssokSubj') || 'hak';
+let ssokMode = sessionStorage.getItem('ssokMode') || 'line';
+let ssokHide = sessionStorage.getItem('ssokHide') === '1';
+let ssokFilter = sessionStorage.getItem('ssokFilter') || 'all';
+let ssokCollapsed = sessionStorage.getItem('ssokCollapsed') === '1';
+let ssokFont = parseInt(localStorage.getItem('ssok_font_v1') || '0', 10) || 0;
+ssokFont = Math.max(-3, Math.min(5, ssokFont));
+const ssokKnownKey = (subj, idx) => 'ssok_known_v1:' + subj + ':' + idx;
+const isSsokKnown = (subj, idx) => localStorage.getItem(ssokKnownKey(subj, idx)) === '1';
+
+function ssokEsc(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function ssokFmt(line) {
+  return ssokEsc(line)
+    .replace(/\*\*(.+?)\*\*/g, '<b class="ssok-u">$1</b>')
+    .replace(/\[\[(.+?)\]\]/g, '<span class="ssok-c">$1</span>')
+    .replace(/\{\{(.+?)\}\}/g, '<span class="ssok-n">$1</span>');
+}
+
+function ssokTotals() {
+  let total = 0;
+  let knownAll = 0;
+  const by = {};
+  const known = {};
+  SSOK_SUBJECTS.forEach(s => {
+    const arr = ssokData[s.id] || [];
+    by[s.id] = arr.length;
+    let k = 0;
+    for (let i = 0; i < arr.length; i++) {
+      if (isSsokKnown(s.id, i)) k++;
+    }
+    known[s.id] = k;
+    knownAll += k;
+    total += arr.length;
+  });
+  return { total, by, known, knownAll };
+}
+
+function renderSsok() {
+  const panel = document.getElementById('panel-ssok');
+  if (!panel) return;
+  const totals = ssokTotals();
+  document.getElementById('ssokTotal').textContent = `전과목 ${totals.knownAll} / ${totals.total} 체크`;
+  const ddayEl = document.getElementById('ssokDday');
+  if (ddayEl) ddayEl.textContent = ddayLabel();
+  panel.style.setProperty('--ssok-fs', (15 + ssokFont) + 'px');
+
+  const chipsEl = document.getElementById('ssokSubjChips');
+  chipsEl.innerHTML = SSOK_SUBJECTS.map(s => `
+    <button type="button" class="ssok-chip ${ssokSubj === s.id ? 'active' : ''}" data-ssok-subj="${s.id}" aria-pressed="${ssokSubj === s.id ? 'true' : 'false'}">
+      <span class="ssok-chip-name">${s.short}</span>
+      <span class="ssok-chip-cnt">${totals.known[s.id]}/${totals.by[s.id]}</span>
+    </button>
+  `).join('');
+  chipsEl.querySelectorAll('.ssok-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ssokSubj = btn.dataset.ssokSubj;
+      sessionStorage.setItem('ssokSubj', ssokSubj);
+      renderSsok();
+    });
+  });
+
+  document.querySelectorAll('#ssokModeSeg button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.ssokMode === ssokMode);
+    btn.onclick = () => {
+      ssokMode = btn.dataset.ssokMode;
+      sessionStorage.setItem('ssokMode', ssokMode);
+      renderSsok();
+    };
+  });
+
+  const hideBtn = document.getElementById('ssokHideBtn');
+  hideBtn.classList.toggle('active', ssokHide);
+  hideBtn.setAttribute('aria-pressed', ssokHide ? 'true' : 'false');
+  hideBtn.onclick = () => {
+    ssokHide = !ssokHide;
+    sessionStorage.setItem('ssokHide', ssokHide ? '1' : '0');
+    renderSsok();
+  };
+
+  document.querySelectorAll('#ssokFilterSeg button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.ssokFilter === ssokFilter);
+    btn.onclick = () => {
+      ssokFilter = btn.dataset.ssokFilter;
+      sessionStorage.setItem('ssokFilter', ssokFilter);
+      renderSsok();
+    };
+  });
+
+  const colBtn = document.getElementById('ssokCollapseBtn');
+  colBtn.textContent = ssokCollapsed ? '펼치기 ▼' : '접기 ▲';
+  panel.classList.toggle('ssok-collapsed', ssokCollapsed);
+  colBtn.onclick = () => {
+    ssokCollapsed = !ssokCollapsed;
+    sessionStorage.setItem('ssokCollapsed', ssokCollapsed ? '1' : '0');
+    renderSsok();
+  };
+
+  document.getElementById('ssokFontDown').onclick = () => {
+    ssokFont = Math.max(-3, ssokFont - 1);
+    localStorage.setItem('ssok_font_v1', String(ssokFont));
+    renderSsok();
+  };
+  document.getElementById('ssokFontUp').onclick = () => {
+    ssokFont = Math.min(5, ssokFont + 1);
+    localStorage.setItem('ssok_font_v1', String(ssokFont));
+    renderSsok();
+  };
+
+  const listEl = document.getElementById('ssokList');
+  listEl.classList.toggle('hide-concl', ssokHide && ssokMode === 'line');
+
+  const arr = ssokData[ssokSubj] || [];
+  const groups = [];
+  let cur = null;
+  for (let i = 0; i < arr.length; i++) {
+    const it = arr[i];
+    const known = isSsokKnown(ssokSubj, i);
+    if (ssokFilter === 'unknown' && known) continue;
+    if (ssokFilter === 'num' && !it.hasNum) continue;
+    if (!cur || cur.topic !== it.topic) {
+      cur = { topic: it.topic, items: [] };
+      groups.push(cur);
+    }
+    cur.items.push({ it, i, known });
+  }
+
+  if (!groups.length) {
+    listEl.innerHTML = '<div class="empty-state">조건에 맞는 쏙쏙노트가 없어요! 다른 필터를 눌러 보세요.</div>';
+    return;
+  }
+
+  listEl.innerHTML = groups.map(g => `
+    <div class="ssok-group">
+      <div class="ssok-topic">
+        <span class="ssok-topic-name">${ssokEsc(g.topic)}</span>
+        <span class="ssok-topic-cnt">${g.items.length}줄</span>
+      </div>
+      ${g.items.map(({ it, i, known }) => `
+        <div class="ssok-card ${known ? 'known' : ''}" data-ssok-idx="${i}">
+          <span class="ssok-idx">${i + 1}</span>
+          <div class="ssok-text">${ssokMode === 'full' ? `<span class="ssok-full">${ssokEsc(it.full)}</span>` : ssokFmt(it.line)}</div>
+          <button type="button" class="ssok-known-btn" data-ssok-known="${i}" aria-pressed="${known ? 'true' : 'false'}" aria-label="${known ? '암기 완료 O, 누르면 X로 변경' : '암기 안 됨 X, 누르면 O로 변경'}" title="${known ? '암기 완료 (O) — 누르면 X로 변경' : '암기 안 됨 (X) — 누르면 O로 변경'}">${known ? 'O' : 'X'}</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  listEl.querySelectorAll('[data-ssok-known]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.ssokKnown);
+      const key = ssokKnownKey(ssokSubj, idx);
+      if (localStorage.getItem(key) === '1') {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, '1');
+        markGrassToday();
+      }
+      renderSsok();
+    });
+  });
+
+  listEl.querySelectorAll('.ssok-c').forEach(sp => {
+    sp.addEventListener('click', () => {
+      if (listEl.classList.contains('hide-concl')) sp.classList.toggle('revealed');
+    });
+  });
+}
+
+function renderAll() {
+  renderDday();
+  if (activeTab === 'roadmap') renderRoadmap();
+  else if (activeTab === 'home') renderHome();
+  else if (activeTab === 'ssok') renderSsok();
+  else if (activeTab === 'quiz') renderQuiz();
+  else if (activeTab === 'unit') renderUnitPanel();
+  else if (activeTab === 'ox') renderOx();
+  else if (activeTab === 'revisions') renderRevisions();
+  else if (activeTab === 'terms') renderTerms();
+  else if (activeTab === 'audio') renderAudio();
+  else if (activeTab === 'memo') renderMemo();
+  else if (activeTab === 'summary') renderSummary();
+}
+
+// ==================== SUBJECT ROADMAP DIAGRAMS ====================
+let roadmapSubj = sessionStorage.getItem('roadmapSubj') || 'all';
+
+const ROADMAP_DATA = [
+  {
+    id: 'hak',
+    badge: '1차 · 40문항 (목표 65점+)',
+    goal: '부동산의 개념부터 경제·시장·투자·금융·감정평가까지 흐름을 잡는 과목',
+    nodes: [
+      { title: '1~2단원 총론·경제', sub: '자연특성 · 수요공급 · 거미집' },
+      { title: '3~4단원 시장·정책', sub: '효율적시장 · 지대입지 · 조세전가' },
+      { title: '5~6단원 투자·금융', sub: '레버리지 · 영업수지 · 리츠 · MBS' },
+      { title: '7~8단원 개발·감평', sub: '토지신탁 · 3방식6방법 · 공시지가' }
+    ],
+    tip: '투자·금융·감정평가 3개 단원에서 전체의 절반 이상(약 22문항)이 출제돼요!'
+  },
+  {
+    id: 'min',
+    badge: '1차 · 40문항 (목표 70점+)',
+    goal: '계약과 권리관계를 판례 중심으로 이해해야 2차 중개사법·공시법이 쉬워지는 핵심 과목',
+    nodes: [
+      { title: '민법총칙 (10문)', sub: '103~110조 의사표시 · 대리 · 무효취소' },
+      { title: '물권법 (14문)', sub: '등기 · 점유취득 · 법정지상권 · 저당/유치' },
+      { title: '계약법 (10문)', sub: '동시이행 · 해약금 · 담보책임 · 임대차' },
+      { title: '민사특별법 (6문)', sub: '주임법 · 상임법 · 집합건물 · 실명 · 가담' }
+    ],
+    tip: '단순 암기보다 "갑·을·병 그림"을 그리며 판례 결론을 익히는 게 핵심이에요!'
+  },
+  {
+    id: 'jung',
+    badge: '2차 · 40문항 (전략 85점+)',
+    goal: '2차 평균을 끌어올리는 효자 과목! 조문·숫자·행정처분을 정확히 암기하는 과목',
+    nodes: [
+      { title: '총칙·등록·결격', sub: '중개대상물 5종 · 결격사유 · 사무소/보증' },
+      { title: '중개업무·의무', sub: '전속중개 · 확인설명서 · 금지행위 · 보수' },
+      { title: '지도감독·처분', sub: '자격/등록취소 · 업무/자격정지 · 과태료' },
+      { title: '거래신고·실무', sub: '30일 신고 · 토지거래허가 · 장사법 · 경매' }
+    ],
+    tip: '가장 가성비가 좋은 과목이라 암기코드만 확실히 외워도 80점 이상 확보 가능!'
+  },
+  {
+    id: 'gong',
+    badge: '2차 · 40문항 (방어 55~60점)',
+    goal: '방대한 6개 법률의 "누가(권한자) · 언제 · 몇 %/몇 일" 체계를 잡는 과목',
+    nodes: [
+      { title: '국토계획법 (12문)', sub: '용도지역지구 · 기반시설 · 개발행위허가' },
+      { title: '도시개발·정비 (12문)', sub: '수용/환지 방식 · 재건축/재개발 절차' },
+      { title: '건축법·주택법 (14문)', sub: '허가/신고 · 용적률 · 사업계획 · 분양가상한' },
+      { title: '농지법 (2문)', sub: '농취증(4/7/14일) · 주말영농 · 처분명령' }
+    ],
+    tip: '국토계획법 12문항 + 건축·주택법 14문항을 잡으면 과락 걱정 없이 안정 합격!'
+  },
+  {
+    id: 'si',
+    badge: '2차 · 24문항 (목표 18개+)',
+    goal: '땅의 주민등록(지적법)과 소유·담보 공시(등기법)의 절차와 서류를 배우는 과목',
+    nodes: [
+      { title: '공간정보법 총론', sub: '지번 · 지목 28종(차장원천) · 경계/면적' },
+      { title: '토지이동·측량', sub: '신규/전환/분합 60일 · 지적위원회 · 재조사' },
+      { title: '등기법 총론', sub: '등기사항 · 공동/단독신청 · 각하사유 29조' },
+      { title: '등기법 각론', sub: '소유권 · 용익/저당권 · 가등기 · 말소/회복' }
+    ],
+    tip: '지적법 12문제는 암기량이 적어 10개 이상 맞히고, 등기법 핵심(가등기·각하)을 더하세요!'
+  },
+  {
+    id: 'se',
+    badge: '2차 · 16문항 (목표 11개+)',
+    goal: '부동산을 사고(취득)·가지고 있고(보유)·팔 때(양도) 내는 세금을 구분하는 과목',
+    nodes: [
+      { title: '조세총론 (1~2문)', sub: '국세/지방세 · 성립/확정 · 당해세 우선권' },
+      { title: '취득·등록세 (4문)', sub: '과세표준 · 표준/중과/특례세율 · 비과세' },
+      { title: '재산·종부세 (4문)', sub: '6.1 기준일 · 세부담상한 · 물납/분납' },
+      { title: '양도소득세 (6문)', sub: '1주택 비과세 · 장특공제 · 부담부증여 · 2026개정' }
+    ],
+    tip: '양도세(6문제)와 취득세·재산세 비중이 압도적! 세목별 비교표로 헷갈림을 막으세요.'
+  }
+];
+
+function buildSubjDiagramSvg(item) {
+  const n = item.nodes;
+  return `
+    <svg viewBox="0 0 360 198" width="100%" style="display:block;height:auto;margin:6px 0 10px;">
+      <defs>
+        <marker id="rarr_${item.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--navy)"/>
+        </marker>
+      </defs>
+      <!-- Top Row: Node 0 -> Node 1 -->
+      <rect x="6" y="8" width="160" height="68" rx="11" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.2"/>
+      <text x="86" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--navy)">① ${n[0].title}</text>
+      <text x="86" y="49" text-anchor="middle" font-size="9.5" fill="var(--ink)">${n[0].sub}</text>
+
+      <line x1="168" y1="42" x2="190" y2="42" stroke="var(--navy)" stroke-width="1.6" marker-end="url(#rarr_${item.id})"/>
+
+      <rect x="194" y="8" width="160" height="68" rx="11" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="274" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">② ${n[1].title}</text>
+      <text x="274" y="49" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">${n[1].sub}</text>
+
+      <!-- Connector 2 -> 3 -->
+      <path d="M 274 78 L 274 96 L 86 96 L 86 112" fill="none" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#rarr_${item.id})"/>
+
+      <!-- Bottom Row: Node 2 -> Node 3 -->
+      <rect x="6" y="116" width="160" height="68" rx="11" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="86" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">③ ${n[2].title}</text>
+      <text x="86" y="157" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">${n[2].sub}</text>
+
+      <line x1="168" y1="150" x2="190" y2="150" stroke="var(--navy)" stroke-width="1.6" marker-end="url(#rarr_${item.id})"/>
+
+      <rect x="194" y="116" width="160" height="68" rx="11" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.2"/>
+      <text x="274" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--green)">④ ${n[3].title}</text>
+      <text x="274" y="157" text-anchor="middle" font-size="9.5" fill="var(--ink)">${n[3].sub}</text>
+    </svg>
+  `;
+}
+
+function renderRoadmap() {
+  const subjRow = document.getElementById('roadmapSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${roadmapSubj === 'all' ? 'active' : ''}" data-rms="all">전체 6과목</button>` +
+    SUBJECTS.map(s => `<button type="button" class="chip ${roadmapSubj === s.id ? 'active' : ''}" data-rms="${s.id}">${s.short}</button>`).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => {
+      roadmapSubj = c.dataset.rms;
+      sessionStorage.setItem('roadmapSubj', roadmapSubj);
+      renderRoadmap();
+    };
+  });
+
+  const items = ROADMAP_DATA.filter(r => roadmapSubj === 'all' || r.id === roadmapSubj);
+  const listEl = document.getElementById('roadmapList');
+  listEl.innerHTML = items.map(item => {
+    const subjObj = SUBJECTS.find(s => s.id === item.id);
+    return `
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📘 ${subjObj.name}</h3>
+          <span class="badge navy">${item.badge}</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.5;">${item.goal}</p>
+        ${buildSubjDiagramSvg(item)}
+        <div class="term-point" style="margin-bottom:10px;"><strong>💡 공부 전략:</strong> ${item.tip}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="chip" data-jump="audio" data-subj="${item.id}">🎧 암기음성</button>
+          <button type="button" class="chip" data-jump="terms" data-subj="${item.id}">📖 용어사전</button>
+          <button type="button" class="chip" data-jump="quiz" data-subj="${item.id}">📝 기출풀기</button>
+          <button type="button" class="chip" data-jump="unit" data-subj="${item.id}">📚 단원별 문제</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.onclick = () => {
+      const targetTab = btn.dataset.jump;
+      const sId = btn.dataset.subj;
+      if (targetTab === 'audio') {
+        audioSubj = sId;
+        sessionStorage.setItem('audioSubj', sId);
+      } else if (targetTab === 'terms') {
+        termSubj = sId;
+        sessionStorage.setItem('termSubj', sId);
+      } else if (targetTab === 'quiz') {
+        quizSubj = sId;
+        sessionStorage.setItem('quizSubj', sId);
+      } else if (targetTab === 'unit') {
+        unitSubj = sId;
+        unitOpen = '';
+        sessionStorage.setItem('unitSubj', sId);
+        sessionStorage.removeItem('unitOpen');
+      }
+      switchTab(targetTab);
+    };
+  });
+}
+
+// ==================== AUDIO STUDY PLAYER ====================
+const AUDIO_TRACKS = [
+  {
+    id: 'hak_1', subj: 'hak',
+    title: '학개론 1단원 · 부동산학 총론',
+    file: 'audio_hak_1.mp3',
+    duration: '06:18',
+    desc: '복합개념 · 후보지/이행지 · 법지/빈지 · 자연적 특성 5가지 · 독립 정착물',
+    points: '• 학문성격: 종합·응용·사회·실천·경험·규범과학 (순수·자연 X)\n• 후보지(대분류 간 전환) vs 이행지(소분류 간 전환)\n• 법지(소유권O·실익X) vs 빈지(소유권X·실익O)\n• 부동성(임장·외부효과) · 부증성(완전비탄력·생산비법칙X) · 영속성(감가배제)\n• 독립 정착물: 권원 농작물 · 등기 입목 · 명인방법 수목 · 건물'
+  },
+  {
+    id: 'hak_2', subj: 'hak',
+    title: '학개론 2단원 · 수요·공급 및 경기변동',
+    file: 'audio_hak_2.mp3',
+    duration: '05:16',
+    desc: '수요량 vs 수요 변화 · 동시증가 · 가격탄력성과 총수입 · 거미집이론 · 경기 4국면',
+    points: '• 수요량 변화(가격→곡선 상 이동) vs 수요 변화(소득·금리→곡선 이동)\n• 수요·공급 동시 증가: 거래량 반드시 증가 / 가격 미정\n• 비탄력적(|Ed|<1)일수록 가격 인상 시 총수입 증가\n• 거미집이론: 수요탄력성 > 공급탄력성 = 수렴형 (기울기 절댓값 작을수록 탄력적)\n• 경기 4국면: 회복 → 상향(과거가격 하한선) → 후퇴 → 하향'
+  },
+  {
+    id: 'hak_3', subj: 'hak',
+    title: '학개론 3단원 · 시장·지대·입지론',
+    file: 'audio_hak_3.mp3',
+    duration: '07:51',
+    desc: '효율적 시장(약·준강·강) · 할당효율적 시장 · 리카도/튀넨/마르크스 · 도시공간구조 · 레일리/허프',
+    points: '• 약성(과거) · 준강성(공표정보) · 강성(미공개 내부정보까지 반영)\n• 불완전경쟁시장도 정보비용=초과이윤이면 할당효율적 시장 가능\n• 리카도(차액·한계지 지대X) · 마르크스(절대·한계지 지대O) · 튀넨(위치=수송비절약)\n• 버제스 동심원(CBD-천이-근로-중산-통근) · 호이트 선형(교통축) · 해리스울만 다핵심\n• 레일리(인구 비례/거리² 반비례) · 허프(면적 비례/거리 마찰계수승 반비례)'
+  },
+  {
+    id: 'hak_4', subj: 'hak',
+    title: '학개론 4단원 · 부동산 정책론',
+    file: 'audio_hak_4.mp3',
+    duration: '05:31',
+    desc: '부의/정의 외부효과 · 임대료 상한제 · 주거급여 · 조세전가(토지단일세) · 미시행 제도 5종',
+    points: '• 부의 외부효과(과다생산→지역지구제) / 정의 외부효과(과소생산→보조금)\n• 임대료 상한제: 시장가격보다 낮게 설정 시 효과 → 장기 공급감소·질 저하\n• 임대료 보조: 현물보다 현금·바우처가 소비자 효용 큼\n• 공급 비탄력적일수록 공급자 조세부담 ↑ (토지=지주 100% 부담)\n• 미시행/폐지 제도: 공한지세 · TDR(개발권양도제) · 택지소유상한제 · 토초세 · 종토세'
+  },
+  {
+    id: 'hak_5', subj: 'hak',
+    title: '학개론 5단원 · 부동산 투자론',
+    file: 'audio_hak_5.mp3',
+    duration: '05:07',
+    desc: '체계적/비체계적 위험 · 상관계수 -1 · 레버리지 효과 · 영업수지 9단계 · NPV/PI/IRR',
+    points: '• 비체계적 위험만 분산투자로 제거 가능 (상관계수 r=-1 일 때 위험감소 최대)\n• 정(+)의 레버리지: 총자본수익률 > 저당이자율\n• 영업수지: 가-공(+기)=유 - 영=순 - 부=전 - 영소=후\n• 영업경비 포함O(재산세·보험·수선비) / 제외X(공실·원리금·감가상각·소득세)\n• 채택기준: NPV ≥ 0, PI ≥ 1, IRR ≥ 요구수익률'
+  },
+  {
+    id: 'hak_6', subj: 'hak',
+    title: '학개론 6단원 · 부동산 금융론',
+    file: 'audio_hak_6.mp3',
+    duration: '05:20',
+    desc: '원리금/원금/체증식 상환 · DSR · 주택연금(12억·비소구) · 리츠(자기 vs 위탁) · MBS(MPTS/MBB/CMO)',
+    points: '• 원금균등(초기 부담 최대→점감) / 원리금균등(매기 동일) / 체증식(청년층 유리)\n• DSR: 주담대 + 신용·카드론 등 모든 가계대출 원리금 / 연소득\n• 주택연금: 부부 1인 만55세↑, 공시가 합산 12억↓, 비소구대출\n• 자기관리리츠(실체·상근O) vs 위탁·CR리츠(명목·상근X·지점X)\n• MPTS(위험 모두 투자자) vs MBB(발행자) vs CMO(다계층)'
+  },
+  {
+    id: 'hak_7', subj: 'hak',
+    title: '학개론 7단원 · 개발·관리·마케팅',
+    file: 'audio_hak_7.mp3',
+    duration: '06:59',
+    desc: '개발위험 · 타당성분석 5단계 · 토지신탁 vs 사업위탁 · BTO/BTL · 관리(FM/PM/AM) · 조/순/비율 임대차',
+    points: '• 타당성 분석 순서: 지역경제 → 시장 → 시장성 → 타당성 → 투자분석\n• 토지신탁(형식적 소유권 이전 O) vs 사업위탁(소유권 이전 X)\n• BTO(소유권 이전 후 운영권) vs BTL(국가에 임대해 투자비 회수)\n• 시설관리(FM·소극적) → 재산관리(PM) → 자산관리(AM·포트폴리오·적극적)\n• 조임대차(임대인 경비) · 순임대차(임차인 경비) · 비율임대차(매출액 연동)'
+  },
+  {
+    id: 'hak_8', subj: 'hak',
+    title: '학개론 8단원 · 감정평가론 & 가격공시',
+    file: 'audio_hak_8.mp3',
+    duration: '05:20',
+    desc: '지역분석 선행 · 균형(기능적)/적합(경제적) 감가 · 3방식 6방법 · 환원이율 · 공시가격 이의신청 30일',
+    points: '• 지역분석(표준적 사용·가격수준) 선행 → 개별분석(최유효이용)\n• 균형의 원칙 위배(내부 불균형→기능적 감가) / 적합의 원칙 위배(외부 부조화→경제적 감가)\n• 주된 방법: 토지(공시지가기준법) · 건물(원가법) · 집합건물/동산(거래사례비교법)\n• 환원이율 = 자본수익률(할인율) + 자본회수율(상각률, 토지는 0)\n• 공시가격 이의신청: 표준·개별·공동주택 모두 결정·공시일로부터 30일 이내'
+  },
+  {
+    id: 'min_1', subj: 'min',
+    title: '민법 1단원 · 민법총칙',
+    file: 'audio_min_1.mp3',
+    duration: '04:44',
+    desc: '103조 이중매매 · 104조 불공정 · 107·108조(선의만) · 109·110조 · 무권대리(최고/철회) · 취소제척기간',
+    points: '• 103조 적극가담 이중매매 = 절대무효(선의 전득자도 취득 X)\n• 104조 불공정 = 궁박(본인)·경솔/무경험(대리인), 추인X·전환O\n• 108조 통정허위표시: 제3자는 선의만(무과실 불요)\n• 무권대리: 최고(악의O·확답 없으면 거절), 철회(선의만·추인 전까지)\n• 취소권 제척기간: 추인 가능일 3년 / 법률행위일 10년'
+  },
+  {
+    id: 'min_2', subj: 'min',
+    title: '민법 2단원 · 물권법',
+    file: 'audio_min_2.mp3',
+    duration: '04:22',
+    desc: '186/187조 형성판결 · 등기추정력/중간생략 · 소평공선/취득시효 · 366조 법정지상권 · 유치권/근저당',
+    points: '• 187조 등기 불요 판결 = 오직 형성판결(공유물분할판결)\n• 중간생략등기: 토지거래허가구역 내는 절대 무효\n• 점유태양 추정(소평공선): 무과실은 추정 X\n• 366조 법정지상권: 저당 설정 당시 건물 존재 + 동일인 소유(무허가·미등기 O)\n• 유치권: 우선변제권·물상대위권 X / 보증금·권리금·자재대금 X\n• 근저당 피담보채권 확정: 본인 경매(신청시) / 타인 경매(대금완납시)'
+  },
+  {
+    id: 'min_3', subj: 'min',
+    title: '민법 3단원 · 계약법',
+    file: 'audio_min_3.mp3',
+    duration: '04:32',
+    desc: '승낙발신 · 535조 계약체결상 과실 · 동시이행/위험부담 · 548조 해제 제3자 · 565조 해약금 · 담보책임',
+    points: '• 535조: 원시적·객관적·전부 불능 → 신뢰이익 배상(이행이익 한도)\n• 임차권등기 말소 vs 보증금 반환: 동시이행 X(보증금 반환 선이행)\n• 548조 해제: 해제 전 제3자(선악 불문) / 해제 후 말소 전(선의만)\n• 565조 해약금: 배액 상환은 구두 통지 X → 현실 제공 필수\n• 물건 하자 담보책임: 선의·무과실만, 안 날로부터 6개월 내'
+  },
+  {
+    id: 'min_4', subj: 'min',
+    title: '민법 4단원 · 민사특별법 (2026.07 주임법)',
+    file: 'audio_min_4.mp3',
+    duration: '04:52',
+    desc: '2026.07 주임법 최우선변제금 · 송달 전 임차권등기 · 상임법 10년/권리금 · 집합건물 · 실명법 · 가담법',
+    points: '• 2026.07 주임법 최우선변제: 서울(1.65억/5,500만)·과밀/세종/용인/화성/김포(1.45억/4,800만)·광역시(8,500만/2,800만)·기타(7,500만/2,500만)\n• 기준시점: 선순위 근저당 설정일! 임차권등기는 송달 전 즉시 집행\n• 상임법: 전체 10년 갱신요구권, 증액 5% 제한, 종료 6개월 전부터 권리금 보호\n• 집합건물: 통상변경 과반수 / 중대변경·규약 3/4 / 재건축 4/5\n• 가담법: 청산기간 2개월 (매매대금 잔금 담보 가등기는 적용 X)'
+  },
+  {
+    id: 'jung_1', subj: 'jung',
+    title: '중개사법 1단원 · 총칙·등록·결격·사무소',
+    file: 'audio_jung_1.mp3',
+    duration: '04:38',
+    desc: '중개대상물 5종 · 법인등록(5천만·임원 1/3) · 결격사유 7종 · 보증(개인2억/법인4억) · 게시 4종/이전/휴업',
+    points: '• 중개대상물: 토·건·입·광·공 (분양권 O / 권리금·어업권·차량 X)\n• 법인: 자본금 5천만↑, 대표 공인중개사, 임원·사원 1/3↑, 전원 실무교육\n• 결격(미피파집자임법): 실형·자격취소·벌금300↑ 3년 / 집유종료 후 2년\n• 사무소 게시 4종(등자보요) · 보조원 5배 제한 · 대면 신분 고지(500만 과태료)\n• 이전신고 10일 · 인장변경 7일 · 3월 초과 휴업 미리 신고'
+  },
+  {
+    id: 'jung_2', subj: 'jung',
+    title: '중개사법 2단원 · 중개업무·의무·금지행위',
+    file: 'audio_jung_2.mp3',
+    duration: '04:28',
+    desc: '전속중개(7일공개·3년보존) · 2026 신탁원부/건축물대장 · 보수요율(주택/오피스텔) · 금지행위 1년 vs 3년',
+    points: '• 전속중개: 유효 3개월, 정보공개 7일, 업무통지 2주 1회, 서류보존 3년\n• 2026 확인설명: 신탁원부·건축물대장 등본 필수 + 세금체납/확정일자/보증보험 서면고지\n• 보존기간: 확인설명서 3년 / 거래계약서 5년\n• 오피스텔(85㎡↓·주거설비): 매매 0.5% / 임대 0.4%\n• 금지행위: 1년/1천(매무초거) vs 3년/3천(직쌍투증 시단업)'
+  },
+  {
+    id: 'jung_3', subj: 'jung',
+    title: '중개사법 3단원 · 행정처분·포상금·협회',
+    file: 'audio_jung_3.mp3',
+    duration: '04:33',
+    desc: '자격취소/정지(소속만) · 절대적/임의적 등록취소 · 폐업승계(1년/3년) · 과태료 500 vs 100 · 포상금/협회',
+    points: '• 자격취소(부양자·이법 징역형) · 자격정지(소속공인중개사만, 6월 이내)\n• 절대적 등록취소: 해사부양이업2 (취소 처분 전 청문 필수)\n• 폐업 후 재등록: 1년 초과 시 업무정지 X / 3년 초과 시 등록취소 X\n• 과태료 500만(연수교육·확인설명·부당광고·보조원 미고지) vs 100만(게시·이전·휴폐업·반납)\n• 포상금: 50만원(국고 50%, 1월 내) / 한국공인중개사협회 법정단체화'
+  },
+  {
+    id: 'jung_4', subj: 'jung',
+    title: '중개사법 4단원 · 거래신고법·실무',
+    file: 'audio_jung_4.mp3',
+    duration: '04:28',
+    desc: '거래/해제신고 30일 · 자금조달계획서 · 임대차신고(6천/30만) · 토지거래허가 이행강제금 · 장사법/경매',
+    points: '• 거래·해제신고: 30일 이내 (중개사 작성 시 중개사 의무)\n• 임대차신고: 보증금 6천 초과 또는 월세 30만 초과 (30일 내, 단순갱신 제외)\n• 토지거래허가: 15일 내 허가/불허가(불허가 1월 내 매수청구), 이행강제금(방10·임7·무5)\n• 외국인 계약 외 취득(상속·경매 등): 6개월 내 신고\n• 분묘 설치 30년+30년(2001.1.13 이후 무단분묘 시효취득 X) / 경매 보증금 1/10, 인도명령 6월 내'
+  },
+  {
+    id: 'gong_1', subj: 'gong',
+    title: '공법 1단원 · 국토계획법',
+    file: 'audio_gong_1.mp3',
+    duration: '04:35',
+    desc: '주민 입안제안(용기산지입) · 21개 용도지역/건폐율 · 5대 용도구역 지정권자 · 10년 매수청구 · 기반시설부담구역',
+    points: '• 주민 입안제안(용기산지입): 기반시설 4/5 동의 / 나머지 2/3 동의 (45일 내 통보)\n• 복합용도지구: 일반주거·일반공업·계획관리지역만 지정\n• 장기미집행(10년↑ 대지 매수청구): 6월 내 결정 → 2년 내 매수(20년 실효)\n• 지구단위계획(도시): 건폐율 150% · 용적률 200% · 높이 120% 완화\n• 개발밀도관리구역 vs 기반시설부담구역(200㎡ 초과): 중복 지정 불가'
+  },
+  {
+    id: 'gong_2', subj: 'gong',
+    title: '공법 2단원 · 도시개발법·도시정비법',
+    file: 'audio_gong_2.mp3',
+    duration: '04:27',
+    desc: '도시개발구역 규모/조합(2/3+1/2) · 토지상환/도시개발채권 · 환지(체비지/청산금) · 재건축 패스트트랙/동의율',
+    points: '• 도시개발구역: 주·상·자·생녹(1만㎡↑), 공(3만㎡↑), 도외(30만㎡↑) / 3년 미신청 해제\n• 조합·수용 동의: 면적 2/3 + 총수 1/2 (토지상환채권 1/2 초과 X)\n• 입체환지 신청 60일 / 청산금 소멸시효 5년 / 도시개발채권 원금 5년·이자 2년\n• 2026 재건축 패스트트랙: 안전진단 전 정비계획·추진위 가능\n• 조합설립 동의: 재개발(소유자 3/4 + 면적 1/2) vs 재건축(동 과반 + 전체 3/4·면적 3/4)'
+  },
+  {
+    id: 'gong_3', subj: 'gong',
+    title: '공법 3단원 · 건축법 (2026.11 별표1)',
+    file: 'audio_gong_3.mp3',
+    duration: '05:21',
+    desc: '2026.11.12 별표1(연립/다세대/다가구 1천㎡) · 대수선 6종 · 허가/신고 · 9대 시설군 · 건축선/분할/다중이용',
+    points: '• 2026.11.12 시행 별표1: 연립(1천㎡↑·4층↓), 다세대(1천㎡↓·4층↓), 다가구(4층↓·1천㎡↓·19세대↓)\n• 대수선: 내력벽·외벽마감재 30㎡↑, 기둥·보·지붕틀 3개↑, 경계벽/계단/방화벽\n• 허가(2년 내 착공, 21층/10만㎡ 특·광) vs 신고(1년 내 착공, 85㎡↓)\n• 용도변경 9대 시설군(자산전문영교근주기): 올허 내신\n• 분할제한: 주60 · 상공150 · 녹200 · 기60 / 다중이용(여종문판 5천↑ or 16층↑)'
+  },
+  {
+    id: 'gong_4', subj: 'gong',
+    title: '공법 4단원 · 주택법·농지법',
+    file: 'audio_gong_4.mp3',
+    duration: '04:51',
+    desc: '국민주택 · 아파트형 주택 · 리모델링 70% · 지역주택조합 80+15 · 실거주 3년 유예 · 농취증 4/7/14일',
+    points: '• 도시형 생활주택: 소형 폐지 → 60㎡ 제한 없는 아파트형 주택\n• 리모델링 동의율: 단지·동 모두 75% → 70% 완화\n• 지역주택조합 설립: 대지 사용권원 80% + 토지 소유권 15%↑\n• 매도청구: 95%↑ 전체 / 80~95% 지구단위 10년 전 소유자 제외\n• 농취증 발급: 일반 7일 · 계획서 미작성 4일 · 농지위 심의 14일 (처분 이행강제금 25%)'
+  },
+  {
+    id: 'si_1', subj: 'si',
+    title: '공시법 1단원 · 공간정보법 지적 총론',
+    file: 'audio_si_1.mp3',
+    duration: '03:29',
+    desc: '지번(북서→남동·분합) · 지목 28종(차장원천) · 지상경계(중하상만) · 축척 7종/2종 · 면적 끝수(오사오입)',
+    points: '• 지번: 분할(1필지 종전·나머지 최종부번 다음, 건물 우선) / 합병(선순위 본번)\n• 지목 차문자(차장원천): 주차장(차)·공장용지(장)·유원지(원)·하천(천)\n• 과수원/목장 내 주거용 건물 부지 = 대지\n• 지상경계(중하상만): 고저차 무 중앙 / 유 하단부 / 절토 상단부 / 해면 만조위\n• 면적 끝수: 경계점좌표 0.1㎡(0.1단위) vs 일반 1㎡(정수) · 오사오입 원칙'
+  },
+  {
+    id: 'si_2', subj: 'si',
+    title: '공시법 2단원 · 토지이동·지적공부·측량',
+    file: 'audio_si_2.mp3',
+    duration: '03:36',
+    desc: '토지이동 60일 vs 바다 90일 · 신규등록(판매기소·촉탁X) · 축척변경 2/3 · 지적측량(5일/4일) · 지적재조사',
+    points: '• 토지이동: 신규·전환·분할·지목변경·합병의무 60일 / 바다말소 90일\n• 신규등록 증명서면(판매기소) · 등기촉탁 대상 X\n• 축척변경: 소유자 2/3 동의 → 위원회 → 시도지사 승인(청산 이의 1월)\n• 지적측량: 측량 5일 · 검사 4일 (적부심사 불복 90일 내 중앙지적위)\n• 지적재조사: 소유자 2/3 + 면적 2/3 동의 (경계 이의신청 60일)'
+  },
+  {
+    id: 'si_3', subj: 'si',
+    title: '공시법 3단원 · 등기법 총론 (2026 등기규칙)',
+    file: 'audio_si_3.mp3',
+    duration: '03:32',
+    desc: '등기권리 8종 · 순위번호/접수번호 · 2026 등기규칙(영주모관) · 공동 vs 단독신청 · 각하 29조 1·2호',
+    points: '• 등기 불가: 점유권 · 유치권 · 특수지역권 · 분묘기지권 · 주위토지통행권\n• 순위: 같은 구(순위번호) / 다른 구(접수번호) / 부기등기(주등기 순위)\n• 2026 등기규칙(영주모관): 영구보존 · 주소 공시제한 · 모바일 신청 · 관련사건 관할특례\n• 인감증명서: 소유권이전 의무자 필요 / 전세·저당 설정자는 불요\n• 각하 29조: 1·2호 간과 = 당연무효(직권말소) / 3호 이하 = 실체부합 유효'
+  },
+  {
+    id: 'si_4', subj: 'si',
+    title: '공시법 4단원 · 등기법 각론',
+    file: 'audio_si_4.mp3',
+    duration: '04:00',
+    desc: '보존등기(직권보존) · 공동상속/협의분할 경정 · 용익/저당권 · 가등기/본등기(직권말소) · 말소회복등기',
+    points: '• 상속등기: 1인이 전원 명의 신청 O(자기 지분만 X) / 완료 후 협의분할 = 경정등기\n• 용익물권(지상·지역·전세·임차권): 1필 일부 설정 가능(도면 첨부)\n• 가등기: 승낙서·가처분명령 시 단독신청 / 본등기 시 중간처분 직권말소\n• 가등기 존속: 선순위 가압류·저당권, 대항력 임차권, 가등기상 가압류\n• 말소등기: 언제나 주등기, 이해관계인 승낙서 필수 (말소의 말소는 불가 → 말소회복)'
+  },
+  {
+    id: 'se_1', subj: 'se',
+    title: '세법 1단원 · 조세총론·등록면허세',
+    file: 'audio_se_1.mp3',
+    duration: '03:45',
+    desc: '국세/지방세 · 부가세(취농지·재지·종양농) · 성립/확정 · 당해세 우선권 예외 · 등록면허세(0.2%·가산세 면제)',
+    points: '• 부가세: 취득세(농특+지교) · 재산세(지교) · 종부/양도감면(농특)\n• 성립: 취득세(취득)·등록면허세(등기)·재산/종부세(6.1)·양도세(12.31)\n• 가산세: 일반무신고 20%(부정40%) · 과소 10%(부정40%) · 지연 0.022%/일\n• 당해세 예외: 임차보증금 확정일자보다 법정기일 늦은 재산·종부세는 임차인 우선\n• 등록면허세: 용익/저당/가압류/가등기 0.2%, 말소 6천원, 등기 전 납부 시 무신고가산세 면제'
+  },
+  {
+    id: 'se_2', subj: 'se',
+    title: '세법 2단원 · 취득세 (2026 최신 개정)',
+    file: 'audio_se_2.mp3',
+    duration: '03:53',
+    desc: '간주취득 · 과세표준(법인 vs 개인 이자) · 중과(+8%) · 특례(±2%) · 2026 저가양도 증여의제 · 지방 미분양 감면',
+    points: '• 과점주주 간주취득: 법인 설립 시 취득은 과세 X\n• 유상 과세표준: 법인 할부·연부이자 포함 O / 개인 할부이자·부가세 제외 X\n• 중과(+8%): 별골오선주 / 특례(-2%): 환상합공이재 / 특례(2%): 개지과무묘임\n• 2026 개정: 가족 저가양도(차액 3억↑ or 30%↑) 증여의제 3.5%/12%\n• 2026 지방 준공 후 미분양(85㎡↓·6억↓): 중과 배제 & 최초 수분양자 최대 50% 감면'
+  },
+  {
+    id: 'se_3', subj: 'se',
+    title: '세법 3단원 · 재산세·종합부동산세',
+    file: 'audio_se_3.mp3',
+    duration: '03:46',
+    desc: '6.1 기준일 · 토지 3분류 · 겸용주택 · 1주택 공정시장(43/44/45%) · 물납(1천↑)/분납(250↑) · 종부세 12억',
+    points: '• 토지분 재산세: 분리(농지 0.07%·공장 0.2%·골프 4%) · 별도합산 · 종합합산\n• 겸용주택: 1동(주거 50%↑ 전체 주택) vs 1구(주거 부분만 주택)\n• 재산세 1주택 공정시장: 3억↓ 43% · 6억↓ 44% · 6억↑ 45% (상한 105/110/130%)\n• 재산세: 물납 1천만↑, 분납 250만↑(3월), 소액면제 2천원↓, 20만↓ 7월 일괄\n• 종부세: 1주택 12억(일반 9억), 공정시장 60%, 물납 X, 분납 250만↑(6월), 12.1~15 납부'
+  },
+  {
+    id: 'se_4', subj: 'se',
+    title: '세법 4단원 · 양도소득세·임대·부가세',
+    file: 'audio_se_4.mp3',
+    duration: '04:35',
+    desc: '부담부증여 · 1주택 비과세(조정 2년거주) · 장특공제 80% · 2026 이월과세/간주임대료 2주택 · 부가세',
+    points: '• 1세대 1주택(12억 초과분 과세): 2년 보유(조정지역 취득 시 2년 거주)\n• 일시적 2주택: 3년 내 종전주택 양도 (모두 조정지역이면 2년 내)\n• 장특공제: 일반·비사업용(3년↑ 최대 30%) / 1주택 2년거주(최대 80%)\n• 2026 개정: 이월과세(10년) 배제에 직계존비속 사망 추가 / 간주임대료 12억↑ 2주택자 확대\n• 부가세: 토지 매매(면세)·임대(과세) / 국민주택(면세)·초과주택(과세) / 상가(과세)'
+  }
+];
+
+let audioSubj = sessionStorage.getItem('audioSubj') || 'hak';
+let currentAudioIdx = 0;
+let audioAutoNext = true;
+let audioRate = 1;
+const audioEl = document.getElementById('audioPlayer');
+
+function fmtTime(sec) {
+  if (!isFinite(sec) || sec < 0) return '00:00';
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(Math.floor(sec % 60)).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function loadAudioTrack(idx, autoPlay) {
+  currentAudioIdx = (idx + AUDIO_TRACKS.length) % AUDIO_TRACKS.length;
+  const tr = AUDIO_TRACKS[currentAudioIdx];
+  const srcName = tr.file;
+  if (!audioEl.getAttribute('src') || !audioEl.getAttribute('src').endsWith(srcName)) {
+    audioEl.src = srcName;
+  }
+  audioEl.playbackRate = audioRate;
+  document.getElementById('audioNowTitle').textContent = tr.title;
+  document.getElementById('audioNowSub').textContent = `${tr.desc} (${tr.duration})`;
+  if (autoPlay) {
+    audioEl.play().catch(() => {});
+  }
+  renderAudio();
+}
+
+function renderAudio() {
+  const tr = AUDIO_TRACKS[currentAudioIdx];
+  const isPlaying = !audioEl.paused && audioEl.currentSrc;
+  document.getElementById('audioNowLabel').textContent = isPlaying ? '🔊 지금 재생 중 · 이어폰 권장' : '🎧 재생 대기 중';
+  document.getElementById('audioPlayBtn').textContent = isPlaying ? '⏸ 일시정지' : '▶ 재생';
+  document.getElementById('audioAutoNextBtn').classList.toggle('active', audioAutoNext);
+  document.getElementById('audioAutoNextBtn').textContent = audioAutoNext ? '🔁 6과목 연속재생 ON' : '🔁 1과목 반복/정지';
+
+  document.querySelectorAll('#audioSpeedChips .chip').forEach(c => {
+    c.classList.toggle('active', Number(c.dataset.rate) === audioRate);
+    c.onclick = () => {
+      audioRate = Number(c.dataset.rate);
+      audioEl.playbackRate = audioRate;
+      renderAudio();
+    };
+  });
+
+  const subjRow = document.getElementById('audioSubjChips');
+  subjRow.innerHTML = `<button type="button" class="chip ${audioSubj === 'all' ? 'active' : ''}" data-as="all">전체 (${AUDIO_TRACKS.length})</button>` +
+    SUBJECTS.map(s => {
+      const cnt = AUDIO_TRACKS.filter(t => t.subj === s.id).length;
+      return `<button type="button" class="chip ${audioSubj === s.id ? 'active' : ''}" data-as="${s.id}">${s.short} (${cnt})</button>`;
+    }).join('');
+
+  subjRow.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => {
+      audioSubj = c.dataset.as;
+      sessionStorage.setItem('audioSubj', audioSubj);
+      renderAudio();
+    };
+  });
+
+  const visibleTracks = AUDIO_TRACKS
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => audioSubj === 'all' || item.subj === audioSubj);
+
+  const listEl = document.getElementById('audioTrackList');
+  listEl.innerHTML = visibleTracks.map(({ item, idx: i }) => {
+    const active = i === currentAudioIdx;
+    const subjObj = SUBJECTS.find(s => s.id === item.subj);
+    return `
+      <div class="audio-track-card ${active ? 'playing' : ''}">
+        <div class="audio-track-top">
+          <div class="audio-track-meta">
+            <div class="q-tags">
+              <span class="badge navy">${subjObj.name}</span>
+              <span class="badge">${item.duration}</span>
+              ${active && isPlaying ? '<span class="badge green">▶ 재생 중</span>' : ''}
+            </div>
+            <h4 class="audio-track-title">${item.title}</h4>
+            <p class="audio-track-desc">${item.desc}</p>
+          </div>
+          <button type="button" class="${active && isPlaying ? 'secondary-btn' : 'primary-btn'}" data-play-idx="${i}">
+            ${active && isPlaying ? '⏸' : '▶ 듣기'}
+          </button>
+        </div>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" class="chip" data-script-toggle="${i}">📄 핵심 요점 보기</button>
+        </div>
+        <div class="audio-script-box" id="audioScript_${i}">${item.points}</div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-play-idx]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.playIdx);
+      if (idx === currentAudioIdx && !audioEl.paused) {
+        audioEl.pause();
+        renderAudio();
+      } else {
+        loadAudioTrack(idx, true);
+      }
+    };
+  });
+
+  listEl.querySelectorAll('[data-script-toggle]').forEach(btn => {
+    btn.onclick = () => {
+      const box = document.getElementById(`audioScript_${btn.dataset.scriptToggle}`);
+      box.classList.toggle('open');
+      btn.textContent = box.classList.contains('open') ? '📄 핵심 요점 닫기' : '📄 핵심 요점 보기';
+    };
+  });
+}
+
+if (audioEl) {
+  audioEl.src = AUDIO_TRACKS[0].file;
+  audioEl.addEventListener('timeupdate', () => {
+    const dur = audioEl.duration || 0;
+    const cur = audioEl.currentTime || 0;
+    document.getElementById('audioSeek').value = dur ? (cur / dur) * 100 : 0;
+    document.getElementById('audioTime').textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+  });
+  audioEl.addEventListener('loadedmetadata', () => {
+    document.getElementById('audioTime').textContent = `00:00 / ${fmtTime(audioEl.duration)}`;
+  });
+  audioEl.addEventListener('play', renderAudio);
+  audioEl.addEventListener('pause', renderAudio);
+  audioEl.addEventListener('ended', () => {
+    if (audioAutoNext) {
+      loadAudioTrack(currentAudioIdx + 1, true);
+    } else {
+      renderAudio();
+    }
+  });
+}
+
+document.getElementById('audioPlayBtn').onclick = () => {
+  if (audioEl.paused) {
+    audioEl.playbackRate = audioRate;
+    audioEl.play().catch(() => {});
+  } else {
+    audioEl.pause();
+  }
+  renderAudio();
+};
+document.getElementById('audioPrevBtn').onclick = () => loadAudioTrack(currentAudioIdx - 1, true);
+document.getElementById('audioNextBtn').onclick = () => loadAudioTrack(currentAudioIdx + 1, true);
+document.getElementById('audioAutoNextBtn').onclick = () => {
+  audioAutoNext = !audioAutoNext;
+  renderAudio();
+};
+document.getElementById('audioSeek').addEventListener('input', (e) => {
+  if (audioEl.duration) {
+    audioEl.currentTime = (Number(e.target.value) / 100) * audioEl.duration;
+  }
+});
+// ==================== UNIT QUESTIONS (단원별 문제 · 하루 3문제) ====================
+let unitSubj = sessionStorage.getItem('unitSubj') || 'hak';
+let unitOpen = sessionStorage.getItem('unitOpen') || '';
+let unitShowPast = false;
+
+function uqTodayStr() {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function unitEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function uqGetRecord(qid) {
+  try {
+    const raw = localStorage.getItem('uq_' + qid);
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    if (!rec || typeof rec.date !== 'string') return null;
+    return rec;
+  } catch (e) {
+    return null;
+  }
+}
+
+function uqSetRecord(qid, rec) {
+  localStorage.setItem('uq_' + qid, JSON.stringify(rec));
+}
+
+function uqSubjectDef(subj) {
+  return UNIT_SUBJECTS.find(x => x.id === subj) || null;
+}
+
+function uqQuestionsOf(subj, unitName) {
+  return UNIT_QUESTIONS.filter(q => q.subj === subj && q.unit === unitName);
+}
+
+function uqUnitState(subj, unitName) {
+  const qs = uqQuestionsOf(subj, unitName);
+  const today = uqTodayStr();
+  const answeredToday = [];
+  const unanswered = [];
+  const past = [];
+  let totalDone = 0;
+  let totalCorrect = 0;
+  qs.forEach(q => {
+    const rec = uqGetRecord(q.id);
+    if (rec) {
+      totalDone++;
+      if (rec.correct) totalCorrect++;
+      if (rec.date === today) answeredToday.push(q);
+      else past.push(q);
+    } else {
+      unanswered.push(q);
+    }
+  });
+  const slots = Math.max(0, 3 - answeredToday.length);
+  const nextToday = unanswered.slice(0, slots);
+  const todayIds = new Set(answeredToday.concat(nextToday).map(q => q.id));
+  const todayList = qs.filter(q => todayIds.has(q.id));
+  const todayDone = Math.min(answeredToday.length, 3);
+  const todayTarget = todayList.length;
+  const remaining = unanswered.length - nextToday.length;
+  const allDone = unanswered.length === 0;
+  const locked = answeredToday.length >= 3 || allDone;
+  return { qs, today, answeredToday, past, unanswered, todayList, todayDone, todayTarget, remaining, allDone, totalDone, totalCorrect, locked };
+}
+
+function uqCountTodayBySubject() {
+  const today = uqTodayStr();
+  const out = {};
+  UNIT_QUESTIONS.forEach(q => {
+    const rec = uqGetRecord(q.id);
+    if (rec && rec.date === today) out[q.subj] = (out[q.subj] || 0) + 1;
+  });
+  return out;
+}
+
+function uqCountTodayTotal() {
+  const today = uqTodayStr();
+  let n = 0;
+  UNIT_QUESTIONS.forEach(q => { const rec = uqGetRecord(q.id); if (rec && rec.date === today) n++; });
+  return n;
+}
+
+function uqCountDoneTotal() {
+  let n = 0;
+  UNIT_QUESTIONS.forEach(q => { if (uqGetRecord(q.id)) n++; });
+  return n;
+}
+
+function renderUnitQuestionHTML(q, rec, pos, total) {
+  const answered = !!rec;
+  const pickedIdx = answered ? rec.pick : null;
+  const correct = answered ? !!rec.correct : false;
+  const statusCls = answered ? (correct ? 'status-correct' : 'status-wrong') : '';
+  const statusBadge = answered
+    ? (correct ? '<span class="badge green">🟢 정답</span>' : '<span class="badge red">🔴 오답</span>')
+    : '<span class="badge navy">오늘 풀 문제</span>';
+  const subjShort = (SUBJECTS.find(s => s.id === q.subj) || {}).short || '';
+  const choicesHTML = q.choices.map((c, idx) => {
+    let cls = 'choice-btn';
+    if (answered) {
+      if (idx === q.ans) cls += ' picked-right';
+      else if (pickedIdx === idx) cls += ' picked-wrong';
+    }
+    return `<button type="button" class="${cls}" data-upick="${idx}" ${answered ? 'disabled' : ''}>
+        <span class="choice-num">${CIRCLED[idx]}</span>
+        <span>${unitEsc(c)}</span>
+      </button>`;
+  }).join('');
+  const resText = answered ? (correct ? '🟢 정답! 클리어' : '🔴 오답! 복습에 추가됨') : '';
+  const resColor = answered ? (correct ? 'var(--green)' : 'var(--red)') : '';
+  return `
+    <div class="q-card ${statusCls}" data-uqcard="${q.id}">
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="badge">단원 ${pos}/${total}번</span>
+          <span class="badge">${unitEsc(subjShort)}</span>
+          <span class="badge">${unitEsc(q.year)}</span>
+          <span class="badge">${unitEsc(q.tag)}</span>
+          ${statusBadge}
+        </div>
+      </div>
+      <p class="q-text">${unitEsc(q.q)}</p>
+      <div class="choices-col">${choicesHTML}</div>
+      <div class="explain-box ${answered ? 'open' : ''}">
+        <div class="explain-ans">
+          <span class="exp-result" style="color:${resColor}">${resText}</span>
+          <span>정답: ${CIRCLED[q.ans]}</span>
+        </div>
+        <div class="explain-text">${unitEsc(q.exp)}</div>
+        <a class="ask-link" href="prompt:공인중개사 미니앱 '${unitEsc(subjShort)} - ${unitEsc(q.unit)} ${unitEsc(q.tag)}' 문제(${unitEsc(q.year)})에 대해 더 자세히 설명해 줘">💬 빵오에게 이 문제 더 물어보기 →</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderUnitPanel() {
+  if (unitOpen) {
+    renderUnitDetail();
+    return;
+  }
+  document.getElementById('unitListView').style.display = '';
+  document.getElementById('unitDetailView').style.display = 'none';
+
+  const chips = document.getElementById('unitSubjChips');
+  const todayBySubj = uqCountTodayBySubject();
+  chips.innerHTML = SUBJECTS.map(s => {
+    const n = todayBySubj[s.id] || 0;
+    return `<button type="button" class="chip ${unitSubj === s.id ? 'active' : ''}" data-us="${s.id}">${s.short}${n > 0 ? ` · 오늘 ${n}` : ''}</button>`;
+  }).join('');
+  chips.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      unitSubj = c.dataset.us;
+      sessionStorage.setItem('unitSubj', unitSubj);
+      renderUnitPanel();
+    });
+  });
+
+  const today = uqTodayStr();
+  document.getElementById('unitSummary').innerHTML =
+    `<span>오늘(${today}) 단원별 문제 <strong>${uqCountTodayTotal()}</strong>문제 풀이</span>` +
+    `<span>전체 누적 <strong>${uqCountDoneTotal()}</strong>/${UNIT_QUESTIONS.length}</span>`;
+
+  const sdef = uqSubjectDef(unitSubj) || UNIT_SUBJECTS[0];
+  const sinfo = SUBJECTS.find(s => s.id === sdef.id) || { name: sdef.name };
+  const totalQ = sdef.units.reduce((a, u) => a + u.count, 0);
+  document.getElementById('unitListHead').innerHTML =
+    `<strong>${unitEsc(sinfo.name)} · ${sdef.units.length}개 단원</strong><span>총 ${totalQ}문제 · 하루 단원별 3문제</span>`;
+
+  const listEl = document.getElementById('unitList');
+  listEl.innerHTML = sdef.units.map(u => {
+    const st = uqUnitState(sdef.id, u.name);
+    const pct = st.qs.length ? Math.round((st.totalDone / st.qs.length) * 100) : 0;
+    const doneToday = st.locked && st.todayTarget > 0 && st.todayDone >= Math.min(3, st.todayTarget);
+    let badge;
+    if (st.allDone) badge = '<span class="badge green">전체 완료</span>';
+    else if (st.locked) badge = `<span class="badge green">오늘 ${st.todayDone}/3 완료</span>`;
+    else badge = `<span class="badge navy">오늘 ${st.todayDone}/${st.todayTarget}</span>`;
+    const no = String(u.no).padStart(2, '0');
+    return `
+      <button type="button" class="unit-card ${doneToday ? 'done-today' : ''}" data-unit="${unitEsc(u.name)}">
+        <div class="unit-card-top">
+          <div class="unit-card-title-wrap">
+            <span class="unit-no">${no}</span>
+            <h3 class="unit-card-name">${unitEsc(u.name)}</h3>
+          </div>
+          ${badge}
+        </div>
+        <p class="unit-card-sub">${unitEsc(u.desc)}</p>
+        <div class="progress-track"><div class="prog-green" style="width:${pct}%"></div></div>
+        <div class="unit-card-meta">
+          <span>누적 ${st.totalDone}/${st.qs.length}${st.totalDone ? ' · 정답 ' + st.totalCorrect : ''}</span>
+          <span>${st.allDone ? '모든 문제 완료' : '오늘 ' + st.todayTarget + '문제 중 ' + st.todayDone + '문제 풀이'}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.unit-card').forEach(card => {
+    card.addEventListener('click', () => {
+      unitOpen = card.dataset.unit;
+      unitShowPast = false;
+      sessionStorage.setItem('unitOpen', unitOpen);
+      renderUnitPanel();
+    });
+  });
+}
+
+function renderUnitDetail() {
+  document.getElementById('unitListView').style.display = 'none';
+  document.getElementById('unitDetailView').style.display = '';
+  const detailEl = document.getElementById('unitDetail');
+  const sdef = uqSubjectDef(unitSubj) || UNIT_SUBJECTS[0];
+  const u = sdef.units.find(x => x.name === unitOpen);
+  if (!u) {
+    unitOpen = '';
+    sessionStorage.removeItem('unitOpen');
+    renderUnitPanel();
+    return;
+  }
+  const sinfo = SUBJECTS.find(s => s.id === sdef.id) || { name: sdef.name, short: sdef.short };
+  const st = uqUnitState(sdef.id, u.name);
+  const pct = st.qs.length ? Math.round((st.totalDone / st.qs.length) * 100) : 0;
+  const no = String(u.no).padStart(2, '0');
+  const qPos = new Map(st.qs.map((q, i) => [q.id, i + 1]));
+  const todayLabel = st.todayTarget ? `오늘 ${st.todayDone}/${st.todayTarget} · ` : '';
+
+  let html = `
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="unit-no">${no}</span> ${unitEsc(u.name)}</h2>
+        <span class="badge navy">${unitEsc(sinfo.short || sinfo.name)}</span>
+      </div>
+      <p class="unit-head-sub">${unitEsc(u.desc)}</p>
+      <div class="progress-track"><div class="prog-green" style="width:${pct}%"></div></div>
+      <div class="unit-card-meta">
+        <span>${todayLabel}누적 ${st.totalDone}/${st.qs.length}문제</span>
+        <span>정답 ${st.totalCorrect}${st.totalDone - st.totalCorrect > 0 ? ' · 오답 ' + (st.totalDone - st.totalCorrect) : ''}</span>
+      </div>
+    </div>
+  `;
+
+  if (st.allDone) {
+    html += `
+      <div class="unit-lock-box">🎉 이 단원의 모든 문제를 완료했어요!
+        <small>누적 ${st.totalDone}/${st.qs.length}문제 · 아래에서 푼 문제의 정답·해설을 다시 볼 수 있어요.</small>
+      </div>`;
+  } else if (st.locked) {
+    html += `
+      <div class="unit-lock-box">🔒 오늘의 3문제를 완료했어요! 내일 다음 3문제가 열립니다.
+        <small>오늘 푼 3문제의 정답·해설은 아래에서 다시 볼 수 있어요. · 남은 문제 ${st.remaining}개</small>
+      </div>`;
+  } else {
+    html += `
+      <div class="unit-summary" style="margin-bottom:12px;">
+        <span>오늘 이 단원에서 풀 문제 <strong>${st.todayTarget}</strong>개 (하루 3문제)</span>
+        <span>${st.todayTarget - st.todayDone}문제 남았어요</span>
+      </div>`;
+  }
+
+  if (st.todayList.length > 0) {
+    html += st.todayList.map(q => renderUnitQuestionHTML(q, uqGetRecord(q.id), qPos.get(q.id), st.qs.length)).join('');
+  }
+
+  if (st.past.length > 0) {
+    html += `<button type="button" class="chip unit-past-toggle" id="unitPastToggle">지난 날 푼 문제 다시보기 (${st.past.length}문제) ${unitShowPast ? '▲ 접기' : '▼ 보기'}</button>`;
+    if (unitShowPast) {
+      html += st.past.map(q => renderUnitQuestionHTML(q, uqGetRecord(q.id), qPos.get(q.id), st.qs.length)).join('');
+    }
+  }
+
+  detailEl.innerHTML = html;
+
+  detailEl.querySelectorAll('[data-uqcard]').forEach(card => {
+    const qid = card.dataset.uqcard;
+    const q = UNIT_QUESTIONS.find(x => x.id === qid);
+    if (!q) return;
+    card.querySelectorAll('.choice-btn:not([disabled])').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (uqGetRecord(qid)) return;
+        const cur = uqUnitState(q.subj, q.unit);
+        if (cur.todayDone >= 3 || cur.allDone) { renderUnitDetail(); return; }
+        const pick = parseInt(btn.dataset.upick, 10);
+        const correct = pick === q.ans;
+        uqSetRecord(qid, { pick: pick, correct: correct, date: uqTodayStr() });
+        markGrassToday();
+        renderUnitDetail();
+      });
+    });
+  });
+
+  const pastBtn = document.getElementById('unitPastToggle');
+  if (pastBtn) {
+    pastBtn.addEventListener('click', () => {
+      unitShowPast = !unitShowPast;
+      renderUnitDetail();
+    });
+  }
+}
+
+const unitBackBtnEl = document.getElementById('unitBackBtn');
+if (unitBackBtnEl) {
+  unitBackBtnEl.addEventListener('click', () => {
+    unitOpen = '';
+    unitShowPast = false;
+    sessionStorage.removeItem('unitOpen');
+    renderUnitPanel();
+  });
+}
+
+const goUnitBtnEl = document.getElementById('goUnitBtn');
+if (goUnitBtnEl) {
+  goUnitBtnEl.addEventListener('click', () => {
+    unitOpen = '';
+    sessionStorage.removeItem('unitOpen');
+    switchTab('unit');
+  });
+}
+
+switchTab(activeTab);
+</script>
+</body>
+</html>
