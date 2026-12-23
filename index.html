@@ -165,6 +165,9 @@
   .visit-strip {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
     margin: -8px 0 10px;
   }
   .visit-strip[hidden] { display: none; }
@@ -178,6 +181,9 @@
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
+  .visit-pill-temp { color: var(--ink-3); }
+  .visit-pill-temp b { color: var(--ink-2); }
+  .visit-pill > span[hidden] { display: none; }
   .visit-pill b {
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
     font-weight: 700;
@@ -2523,6 +2529,7 @@
 
   <div class="visit-strip" id="visitStrip" hidden>
     <span class="visit-pill" aria-label="방문자 수">👀 <span id="visitTodayWrap" hidden>오늘 <b id="visitToday">0</b>명</span><span id="visitSep" hidden> · </span><span id="visitTotalWrap" hidden>전체 <b id="visitTotal">0</b>명</span></span>
+    <span class="visit-pill visit-pill-temp" id="visitTempWrap" hidden aria-label="소개용 코드 입장">🎟️ 소개 <span id="visitTempTodayWrap" hidden>오늘 <b id="visitTempToday">0</b>명</span><span id="visitTempSep" hidden> · </span><span id="visitTempTotalWrap" hidden>전체 <b id="visitTempTotal">0</b>명</span></span>
   </div>
 
   <div class="dday-editor" id="ddayEditor">
@@ -4686,10 +4693,15 @@ if (goUnitBtnEl) {
   const NOCOUNT_KEY = 'mrs_study_nocount';
   const GATE_KEY = 'mrs_study_gate_v1';
   const FIXED_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.fixed) || 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5';
+  const TEMP_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.temp) || '14c1b24203d7bf6792b66eb0c9e4b689acef3441b3cb841ff972f30bed1862e2';
   const pad2 = (n) => String(n).padStart(2, '0');
   const now = new Date();
   const dateKey = 'mr_s_study_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
   const totalKey = 'mr_s_study_total';
+  // 소개용 코드(role === 'temp') 입장 카운터: 오늘(KST) · 누적
+  const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const tempDateKey = 'mr_s_study_temp_' + kstNow.getUTCFullYear() + pad2(kstNow.getUTCMonth() + 1) + pad2(kstNow.getUTCDate());
+  const tempTotalKey = 'mr_s_study_temp_total';
 
   const ssGet = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
@@ -4701,22 +4713,20 @@ if (goUnitBtnEl) {
     if (new URLSearchParams(location.search).get('nocount') === '1') lsSet(NOCOUNT_KEY, '1');
   } catch (e) {}
 
-  // 내 기기(nocount 또는 고정 코드 인증)는 /hit 없이 /get 으로 조회만 한다.
-  let selfExcluded = lsGet(NOCOUNT_KEY) === '1';
-  if (!selfExcluded) {
+  // 저장된 인증 상태를 해시까지 확인해 'fixed' | 'temp' | null 로 돌려준다.
+  function readGateRole() {
     try {
       const st = JSON.parse(lsGet(GATE_KEY) || 'null');
-      if (st && st.role === 'fixed' && st.hash === FIXED_HASH) selfExcluded = true;
+      if (st && st.hash === FIXED_HASH) return 'fixed';
+      if (st && st.hash === TEMP_HASH) return 'temp';
     } catch (e) {}
+    return null;
   }
 
-  // 세션 내 첫 방문이면 hit(+1), 이미 센 세션이면 get(조회만) — 새로고침으로 숫자가 늘지 않게.
-  // 내 기기(selfExcluded)는 항상 get(조회만)만 호출한다.
-  function count(key) {
-    const flag = 'mr_s_study_counted_' + key;
-    const already = ssGet(flag) === '1';
-    const action = (selfExcluded || already) ? 'get' : 'hit';
-    const counted = action === 'hit';
+  // 내 기기(nocount 또는 고정 코드 인증)는 /hit 없이 /get 으로 조회만 한다.
+  const selfExcluded = lsGet(NOCOUNT_KEY) === '1' || readGateRole() === 'fixed';
+
+  function request(action, key) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
     const opts = { cache: 'no-store' };
@@ -4726,26 +4736,82 @@ if (goUnitBtnEl) {
       .then((data) => {
         const v = data && typeof data.value === 'number' ? data.value : NaN;
         if (!isFinite(v) || v < 0) return null;
-        if (counted) ssSet(flag);
         return Math.floor(v);
       })
       .catch(() => null)
       .then((v) => { if (timer) clearTimeout(timer); return v; });
   }
 
-  Promise.all([count(dateKey), count(totalKey)]).then(([today, total]) => {
-    if (today == null && total == null) return; // 실패 시 배지를 조용히 숨긴 채 둠
+  // 세션 내 첫 방문이면 hit(+1), 이미 센 세션이면 get(조회만) — 새로고침으로 숫자가 늘지 않게.
+  // 내 기기(selfExcluded)는 항상 get(조회만)만 호출한다.
+  function count(key) {
+    const flag = 'mr_s_study_counted_' + key;
+    const already = ssGet(flag) === '1';
+    const action = (selfExcluded || already) ? 'get' : 'hit';
+    const counted = action === 'hit';
+    return request(action, key).then((v) => {
+      if (v != null && counted) ssSet(flag);
+      return v;
+    });
+  }
+
+  // 소개용 코드 입장 카운트: 키마다 같은 세션에서 1번만 /hit (nocount 기기는 제외).
+  function hitTempOnce(key) {
+    const flag = 'mrs_study_temp_counted_' + key;
+    if (ssGet(flag) === '1') return Promise.resolve(null);
+    return request('hit', key).then((v) => {
+      if (v != null) ssSet(flag);
+      return v;
+    });
+  }
+
+  function countTempEntry() {
+    if (lsGet(NOCOUNT_KEY) === '1') return;
+    if (readGateRole() !== 'temp') return;
+    hitTempOnce(tempDateKey);
+    hitTempOnce(tempTotalKey);
+  }
+  // 게이트에서 소개용 코드 인증에 성공했을 때 게이트 스크립트가 호출한다.
+  window.__mrsStudyTempCount = countTempEntry;
+
+  // 이미 role === 'temp'로 인증된 방문자가 새 탭/새 세션으로 다시 열면(이 세션에서 아직 안 셌으면) 1회 hit.
+  countTempEntry();
+
+  // 소개용 입장 수는 영오님 기기(고정 코드 인증 또는 nocount)에서만 /get 으로 조회해 표시한다.
+  const isOwnerDevice = lsGet(NOCOUNT_KEY) === '1' || readGateRole() === 'fixed';
+  const tempWrap = document.getElementById('visitTempWrap');
+  const tempP = (isOwnerDevice && tempWrap)
+    ? Promise.all([request('get', tempDateKey), request('get', tempTotalKey)])
+    : Promise.resolve([null, null]);
+
+  Promise.all([Promise.all([count(dateKey), count(totalKey)]), tempP]).then(([[today, total], [tempToday, tempTotal]]) => {
     const fmt = (n) => n.toLocaleString('ko-KR');
+    let shown = false;
     if (today != null) {
       document.getElementById('visitToday').textContent = fmt(today);
       document.getElementById('visitTodayWrap').hidden = false;
+      shown = true;
     }
     if (total != null) {
       document.getElementById('visitTotal').textContent = fmt(total);
       document.getElementById('visitTotalWrap').hidden = false;
+      shown = true;
     }
     if (today != null && total != null) document.getElementById('visitSep').hidden = false;
-    strip.hidden = false;
+    if (isOwnerDevice && tempWrap && (tempToday != null || tempTotal != null)) {
+      if (tempToday != null) {
+        document.getElementById('visitTempToday').textContent = fmt(tempToday);
+        document.getElementById('visitTempTodayWrap').hidden = false;
+      }
+      if (tempTotal != null) {
+        document.getElementById('visitTempTotal').textContent = fmt(tempTotal);
+        document.getElementById('visitTempTotalWrap').hidden = false;
+      }
+      if (tempToday != null && tempTotal != null) document.getElementById('visitTempSep').hidden = false;
+      tempWrap.hidden = false;
+      shown = true;
+    }
+    if (shown) strip.hidden = false;
   });
 })();
 
@@ -4875,6 +4941,7 @@ switchTab(activeTab);
         unlock('fixed', GATE.fixed);
       } else if (hash === GATE.temp) {
         unlock('temp', GATE.temp);
+        if (typeof window.__mrsStudyTempCount === 'function') window.__mrsStudyTempCount();
       } else {
         input.value = '';
         showError();
