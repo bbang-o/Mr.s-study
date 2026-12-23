@@ -183,6 +183,7 @@
   }
   .visit-pill-temp { color: var(--ink-3); }
   .visit-pill-temp b { color: var(--ink-2); }
+  .visit-pill[hidden] { display: none; }
   .visit-pill > span[hidden] { display: none; }
   .visit-pill b {
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
@@ -4726,13 +4727,17 @@ if (goUnitBtnEl) {
   // 내 기기(nocount 또는 고정 코드 인증)는 /hit 없이 /get 으로 조회만 한다.
   const selfExcluded = lsGet(NOCOUNT_KEY) === '1' || readGateRole() === 'fixed';
 
-  function request(action, key) {
+  function request(action, key, missingAsZero) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
     const opts = { cache: 'no-store' };
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(BASE + '/' + action + '/' + NS + '/' + key + '?_=' + Date.now(), opts)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (res.ok) return res.json();
+        if (missingAsZero && res.status === 404) return { value: 0 }; // 아직 한 번도 hit 안 된 키
+        return null;
+      })
       .then((data) => {
         const v = data && typeof data.value === 'number' ? data.value : NaN;
         if (!isFinite(v) || v < 0) return null;
@@ -4781,7 +4786,7 @@ if (goUnitBtnEl) {
   const isOwnerDevice = lsGet(NOCOUNT_KEY) === '1' || readGateRole() === 'fixed';
   const tempWrap = document.getElementById('visitTempWrap');
   const tempP = (isOwnerDevice && tempWrap)
-    ? Promise.all([request('get', tempDateKey), request('get', tempTotalKey)])
+    ? Promise.all([request('get', tempDateKey, true), request('get', tempTotalKey, true)])
     : Promise.resolve([null, null]);
 
   Promise.all([Promise.all([count(dateKey), count(totalKey)]), tempP]).then(([[today, total], [tempToday, tempTotal]]) => {
