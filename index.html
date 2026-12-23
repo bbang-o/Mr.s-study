@@ -32,6 +32,7 @@
     --bg: #FAF8F4;
     --surface: #FFFFFF;
     --surface-2: #F2EFE8;
+    --nav-fade: rgba(242, 239, 232, 0);
     --ink: #1C1B18;
     --ink-2: #5C5952;
     --ink-3: #8E8A80;
@@ -53,6 +54,7 @@
       --bg: #121417;
       --surface: #1B1E23;
       --surface-2: #242830;
+      --nav-fade: rgba(36, 40, 48, 0);
       --ink: #F2EFE9;
       --ink-2: #A6A39B;
       --ink-3: #706D66;
@@ -168,6 +170,36 @@
   }
 
   /* Nav Tabs (6 tabs) */
+  .nav-tabs-wrap {
+    position: relative;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .nav-tabs-wrap .nav-tabs { margin-bottom: 0; }
+  .nav-tabs-wrap::before,
+  .nav-tabs-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 46px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s;
+    border-radius: 12px;
+  }
+  .nav-tabs-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--surface-2) 35%, var(--nav-fade) 100%);
+  }
+  .nav-tabs-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--surface-2) 35%, var(--nav-fade) 100%);
+  }
+  .nav-tabs-wrap.can-left::before,
+  .nav-tabs-wrap.can-right::after { opacity: 1; }
+
   .nav-tabs {
     display: flex;
     gap: 4px;
@@ -179,6 +211,42 @@
     margin-bottom: 16px;
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--navy);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.22), 0 0 0 2px var(--surface-2);
+    cursor: pointer;
+    transform: translateY(-50%) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-tab-arrow::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+  .nav-tab-arrow.left { left: 3px; }
+  .nav-tab-arrow.right { right: 3px; }
+  .nav-tab-arrow.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
+  .nav-tab-arrow:active { transform: translateY(-50%) scale(0.9); }
 
   .nav-btn {
     flex: 1 0 auto;
@@ -1935,19 +2003,27 @@
     </div>
   </div>
 
-  <nav class="nav-tabs" role="tablist">
-    <button type="button" class="nav-btn" data-tab="roadmap">로드맵</button>
-    <button type="button" class="nav-btn active" data-tab="home">오늘 · 현황</button>
-    <button type="button" class="nav-btn" data-tab="ssok">쏙쏙노트</button>
-    <button type="button" class="nav-btn" data-tab="quiz">기출 30제</button>
-    <button type="button" class="nav-btn" data-tab="unit">단원별 문제</button>
-    <button type="button" class="nav-btn" data-tab="ox">OX 15제</button>
-    <button type="button" class="nav-btn" data-tab="revisions">최신개정</button>
-    <button type="button" class="nav-btn" data-tab="terms">용어사전</button>
-    <button type="button" class="nav-btn" data-tab="audio">암기음성</button>
-    <button type="button" class="nav-btn" data-tab="memo">암기코드</button>
-    <button type="button" class="nav-btn" data-tab="summary">핵심요약</button>
-  </nav>
+  <div class="nav-tabs-wrap" id="navTabsWrap">
+    <button type="button" class="nav-tab-arrow left" id="navArrowLeft" aria-label="탭 바 왼쪽으로 스크롤" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-btn" data-tab="roadmap">로드맵</button>
+      <button type="button" class="nav-btn active" data-tab="home">오늘 · 현황</button>
+      <button type="button" class="nav-btn" data-tab="ssok">쏙쏙노트</button>
+      <button type="button" class="nav-btn" data-tab="quiz">기출 30제</button>
+      <button type="button" class="nav-btn" data-tab="unit">단원별 문제</button>
+      <button type="button" class="nav-btn" data-tab="ox">OX 15제</button>
+      <button type="button" class="nav-btn" data-tab="revisions">최신개정</button>
+      <button type="button" class="nav-btn" data-tab="terms">용어사전</button>
+      <button type="button" class="nav-btn" data-tab="audio">암기음성</button>
+      <button type="button" class="nav-btn" data-tab="memo">암기코드</button>
+      <button type="button" class="nav-btn" data-tab="summary">핵심요약</button>
+    </nav>
+    <button type="button" class="nav-tab-arrow right" id="navArrowRight" aria-label="탭 바 오른쪽으로 스크롤" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
 
   <!-- ROADMAP PANEL -->
   <section class="panel" id="panel-roadmap">
@@ -2332,11 +2408,57 @@ function switchTab(tab) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
   renderAll();
+  updateNavArrows();
 }
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
+
+// 탭 바 좌우 스크롤 화살표
+const navTabsEl = document.querySelector('.nav-tabs');
+const navTabsWrapEl = document.querySelector('.nav-tabs-wrap');
+const navArrowLeftEl = document.querySelector('.nav-tab-arrow.left');
+const navArrowRightEl = document.querySelector('.nav-tab-arrow.right');
+
+function updateNavArrows() {
+  if (!navTabsEl || !navTabsWrapEl) return;
+  const maxScroll = navTabsEl.scrollWidth - navTabsEl.clientWidth;
+  const canLeft = navTabsEl.scrollLeft > 2;
+  const canRight = navTabsEl.scrollLeft < maxScroll - 2;
+  navTabsWrapEl.classList.toggle('can-left', canLeft);
+  navTabsWrapEl.classList.toggle('can-right', canRight);
+  if (navArrowLeftEl) {
+    navArrowLeftEl.classList.toggle('show', canLeft);
+    navArrowLeftEl.setAttribute('aria-hidden', canLeft ? 'false' : 'true');
+    navArrowLeftEl.tabIndex = canLeft ? 0 : -1;
+  }
+  if (navArrowRightEl) {
+    navArrowRightEl.classList.toggle('show', canRight);
+    navArrowRightEl.setAttribute('aria-hidden', canRight ? 'false' : 'true');
+    navArrowRightEl.tabIndex = canRight ? 0 : -1;
+  }
+}
+
+function scrollNavTabs(delta) {
+  if (!navTabsEl) return;
+  navTabsEl.scrollBy({ left: delta, behavior: 'smooth' });
+}
+
+if (navTabsEl && navTabsWrapEl) {
+  navTabsEl.addEventListener('scroll', updateNavArrows, { passive: true });
+  window.addEventListener('resize', updateNavArrows);
+  window.addEventListener('load', updateNavArrows);
+  if (navArrowLeftEl) navArrowLeftEl.addEventListener('click', () => scrollNavTabs(-160));
+  if (navArrowRightEl) navArrowRightEl.addEventListener('click', () => scrollNavTabs(160));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(updateNavArrows).observe(navTabsEl);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNavArrows).catch(() => {});
+  }
+  updateNavArrows();
+}
 
 function renderHome() {
   let totalDone = 0;
