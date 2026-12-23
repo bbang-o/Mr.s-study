@@ -4661,10 +4661,11 @@ switchTab(activeTab);
   var submitBtn = document.getElementById('fbSubmit');
   if (!overlay || !form || !closeBtn || !submitBtn) return;
 
-  /* 운영자 메일 주소는 소스에 그대로 노출되지 않도록 조각을 이어 붙여 만든다. */
+  /* 운영자 메일 주소는 소스에 그대로 노출되지 않도록 조각을 이어 붙여 만든다.
+     전송은 무가입 폼-투-이메일 릴레이(flowform.to 제네릭 모드)로 운영자 메일함에만 전달된다. */
   var FB_USER = atob('cmVkYXNkMTU=');
   var FB_HOST = atob('bmF2ZXIuY29t');
-  var FB_ENDPOINT = 'https://formsubmit.co/ajax/' + FB_USER + '@' + FB_HOST;
+  var FB_ENDPOINT = 'https://flowform.to/' + FB_USER + '@' + FB_HOST;
   var SUBJECT = '[합격노트 피드백] 새 비공개 의견이 도착했어요';
   var OK_TEXT = '운영자에게 비공개로 전달되었습니다. 감사합니다!';
   var sending = false;
@@ -4748,14 +4749,16 @@ switchTab(activeTab);
 
     var payload = {
       _subject: SUBJECT,
-      _captcha: 'false',
-      _template: 'table',
+      _gotcha: '',
       '닉네임 또는 이름': name || '(미입력)',
       '피드백 내용': message,
       '답변 받을 연락처/이메일': contact || '(미입력)',
       '보낸 시각': stamp
     };
-    if (contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload._replyto = contact;
+    if (contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+      payload.email = contact;
+      payload.name = name || '합격노트 방문자';
+    }
 
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
