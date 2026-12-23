@@ -1508,6 +1508,296 @@
     font-size: 12px;
     color: var(--ink-3);
   }
+  .gate-install-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gate-install-link:active { transform: scale(0.98); }
+
+  /* ===== 홈 화면 추가 방법 ===== */
+  .install-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    background: var(--navy-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .install-card:active { transform: scale(0.99); }
+  .install-card-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .install-card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .install-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .install-card-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .install-card-arrow {
+    flex-shrink: 0;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  body.hg-open { overflow: hidden; }
+  .hg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(15, 20, 35, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .hg-overlay[hidden] { display: none; }
+  .hg-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: min(88dvh, 780px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    padding: 0 0 14px;
+  }
+  .hg-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .hg-close:active { background: rgba(255, 255, 255, 0.3); }
+  .hg-hero {
+    padding: 22px 18px 18px;
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(135deg, #1E40AF 0%, #2B55C9 60%, #3A66DC 100%);
+    color: #FFFFFF;
+  }
+  .hg-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .hg-title {
+    margin: 12px 0 6px;
+    padding-right: 34px;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+  .hg-sub {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .hg-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 14px 0;
+  }
+  .hg-already {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .hg-already[hidden] { display: none; }
+  .hg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .hg-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .hg-device {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .hg-chip {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .hg-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .hg-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hg-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1E40AF;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .hg-step-main {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .hg-step-main em {
+    font-style: normal;
+    color: var(--navy);
+  }
+  .hg-step-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .hg-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    vertical-align: -5px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hg-key svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  .hg-tip {
+    padding: 12px 14px;
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    border-radius: 14px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .hg-tip p { margin: 0; }
+  .hg-tip p + p { margin-top: 6px; }
+  .hg-tip b { font-weight: 800; }
+  .hg-ok { color: var(--green); font-weight: 700; }
+  .hg-done {
+    display: block;
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hg-done:active { transform: scale(0.99); }
 </style>
 <script>
 /* 참여코드 게이트: 첫 페인트 전에 재방문 인증 상태를 확인해 앱 비침/게이트 표시를 결정 */
@@ -1541,6 +1831,84 @@
     <p id="gateError" class="gate-error" role="alert" hidden>참여코드가 맞지 않아요</p>
     <button type="button" id="gateSubmit" class="gate-btn">입장하기</button>
     <p class="gate-foot">코드를 모르시면 공유받은 분께 문의해 주세요</p>
+    <button type="button" class="gate-install-link" data-open-install-guide>📱 바탕화면에 앱처럼 추가하는 방법</button>
+  </div>
+</div>
+<!-- 홈 화면 추가 방법 안내 -->
+<div id="installGuide" class="hg-overlay" hidden>
+  <div class="hg-sheet" role="dialog" aria-modal="true" aria-labelledby="hgTitle">
+    <button type="button" class="hg-close" id="hgClose" aria-label="닫기">✕</button>
+    <div class="hg-hero">
+      <span class="hg-pill">공인중개사 6과목 합격노트</span>
+      <h2 class="hg-title" id="hgTitle">📱 바탕화면(홈 화면)<br>추가 방법</h2>
+      <p class="hg-sub">앱 설치 없이 10초 만에 일반 앱처럼 쓰세요!</p>
+    </div>
+    <div class="hg-body">
+      <div class="hg-already" id="hgAlready" hidden>✅ 지금 홈 화면 앱으로 열고 있어요</div>
+
+      <div class="hg-card">
+        <div class="hg-card-head">
+          <span class="hg-device">🍎 아이폰</span>
+          <span class="hg-chip">Safari</span>
+        </div>
+        <ol class="hg-steps">
+          <li>
+            <span class="hg-num">1</span>
+            <div>
+              <span class="hg-step-main">링크를 <em>Safari(사파리)</em>로 열기</span>
+              <span class="hg-step-sub">카톡 창 X → 우측 하단 나침반/Safari로 열기</span>
+            </div>
+          </li>
+          <li>
+            <span class="hg-num">2</span>
+            <div>
+              <span class="hg-step-main">화면 아래 가운데 <em>공유 버튼</em> <span class="hg-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span> 누르기</span>
+            </div>
+          </li>
+          <li>
+            <span class="hg-num">3</span>
+            <div>
+              <span class="hg-step-main"><em>'홈 화면에 추가'</em> → 오른쪽 위 <em>'추가'</em> 누르기</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="hg-card">
+        <div class="hg-card-head">
+          <span class="hg-device">🤖 갤럭시</span>
+          <span class="hg-chip">삼성 인터넷 · 크롬</span>
+        </div>
+        <ol class="hg-steps">
+          <li>
+            <span class="hg-num">1</span>
+            <div>
+              <span class="hg-step-main">링크를 <em>삼성 인터넷</em> 또는 <em>크롬</em>으로 열기</span>
+            </div>
+          </li>
+          <li>
+            <span class="hg-num">2</span>
+            <div>
+              <span class="hg-step-main"><em>메뉴 버튼</em> <span class="hg-key" aria-hidden="true">☰</span> 또는 <span class="hg-key" aria-hidden="true">⋮</span> 누르기</span>
+            </div>
+          </li>
+          <li>
+            <span class="hg-num">3</span>
+            <div>
+              <span class="hg-step-main"><em>'현재 페이지 추가'</em> → <em>'홈 화면'</em></span>
+              <span class="hg-step-sub">크롬은 '홈 화면에 추가' 선택</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="hg-tip">
+        <p>💡 <b>안내:</b> 카카오톡 내 브라우저에서는 추가 버튼이 안 보일 수 있어요.<br>꼭 <b>Safari / 삼성 인터넷 / 크롬</b>에서 열어 주세요!</p>
+        <p>✅ <span class="hg-ok">참여코드 4자리</span>를 입력하면 바로 공부 시작할 수 있습니다.</p>
+      </div>
+
+      <button type="button" class="hg-done" data-close-install-guide>확인</button>
+    </div>
   </div>
 </div>
 <div class="app">
@@ -1647,6 +2015,15 @@
 
   <!-- HOME PANEL -->
   <section class="panel active" id="panel-home">
+    <button type="button" class="install-card" data-open-install-guide>
+      <span class="install-card-icon" aria-hidden="true">📱</span>
+      <span class="install-card-text">
+        <span class="install-card-title">홈 화면 추가 방법</span>
+        <span class="install-card-sub">앱 설치 없이 홈 화면에 바로가기 만들기 · 10초</span>
+      </span>
+      <span class="install-card-arrow" aria-hidden="true">›</span>
+    </button>
+
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">📚 오늘의 과목별 학습 현황</h2>
@@ -3812,6 +4189,59 @@ switchTab(activeTab);
   } else {
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
   }
+})();
+</script>
+<script>
+/* ===== 홈 화면 추가 방법 안내 모달 ===== */
+(function () {
+  var overlay = document.getElementById('installGuide');
+  var closeBtn = document.getElementById('hgClose');
+  var already = document.getElementById('hgAlready');
+  var sheet = overlay ? overlay.querySelector('.hg-sheet') : null;
+  if (!overlay || !closeBtn) return;
+  var lastFocus = null;
+
+  function isStandalone() {
+    try {
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function openGuide(trigger) {
+    lastFocus = trigger || document.activeElement;
+    if (already) already.hidden = !isStandalone();
+    overlay.hidden = false;
+    document.body.classList.add('hg-open');
+    if (sheet) sheet.scrollTop = 0;
+    try { closeBtn.focus(); } catch (e) {}
+  }
+
+  function closeGuide() {
+    overlay.hidden = true;
+    document.body.classList.remove('hg-open');
+    var target = lastFocus;
+    lastFocus = null;
+    try {
+      if (target && target.focus && document.contains(target)) target.focus();
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('[data-open-install-guide]').forEach(function (el) {
+    el.addEventListener('click', function () { openGuide(el); });
+  });
+  document.querySelectorAll('[data-close-install-guide]').forEach(function (el) {
+    el.addEventListener('click', closeGuide);
+  });
+  closeBtn.addEventListener('click', closeGuide);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeGuide();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeGuide();
+  });
 })();
 </script>
 </body>
