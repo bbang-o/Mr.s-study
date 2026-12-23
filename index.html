@@ -4683,6 +4683,9 @@ if (goUnitBtnEl) {
   if (!strip) return;
   const NS = 'bbang-o.github.io';
   const BASE = 'https://abacus.jasoncameron.dev';
+  const NOCOUNT_KEY = 'mrs_study_nocount';
+  const GATE_KEY = 'mrs_study_gate_v1';
+  const FIXED_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.fixed) || 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5';
   const pad2 = (n) => String(n).padStart(2, '0');
   const now = new Date();
   const dateKey = 'mr_s_study_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
@@ -4690,12 +4693,30 @@ if (goUnitBtnEl) {
 
   const ssGet = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+  // ?nocount=1 로 들어오면 이 기기를 카운트 제외로 기억한다.
+  try {
+    if (new URLSearchParams(location.search).get('nocount') === '1') lsSet(NOCOUNT_KEY, '1');
+  } catch (e) {}
+
+  // 내 기기(nocount 또는 고정 코드 인증)는 /hit 없이 /get 으로 조회만 한다.
+  let selfExcluded = lsGet(NOCOUNT_KEY) === '1';
+  if (!selfExcluded) {
+    try {
+      const st = JSON.parse(lsGet(GATE_KEY) || 'null');
+      if (st && st.role === 'fixed' && st.hash === FIXED_HASH) selfExcluded = true;
+    } catch (e) {}
+  }
 
   // 세션 내 첫 방문이면 hit(+1), 이미 센 세션이면 get(조회만) — 새로고침으로 숫자가 늘지 않게.
+  // 내 기기(selfExcluded)는 항상 get(조회만)만 호출한다.
   function count(key) {
     const flag = 'mr_s_study_counted_' + key;
     const already = ssGet(flag) === '1';
-    const action = already ? 'get' : 'hit';
+    const action = (selfExcluded || already) ? 'get' : 'hit';
+    const counted = action === 'hit';
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
     const opts = { cache: 'no-store' };
@@ -4705,7 +4726,7 @@ if (goUnitBtnEl) {
       .then((data) => {
         const v = data && typeof data.value === 'number' ? data.value : NaN;
         if (!isFinite(v) || v < 0) return null;
-        if (!already) ssSet(flag);
+        if (counted) ssSet(flag);
         return Math.floor(v);
       })
       .catch(() => null)
