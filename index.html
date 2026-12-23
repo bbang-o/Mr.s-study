@@ -1743,14 +1743,32 @@
     font-weight: 800;
     white-space: nowrap;
   }
-  .pass-account-num {
+  .pass-acct-main {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  .pass-account-num {
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 0.01em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    color: #0F172A;
+  }
+  .pass-holder {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #64748B;
+    white-space: nowrap;
+  }
+  .pass-holder strong {
+    font-weight: 800;
     color: #0F172A;
   }
   .pass-copy-chip {
@@ -2606,9 +2624,12 @@
           <span class="pass-plan-sub">월 약 4,167원</span>
         </div>
       </div>
-      <button type="button" class="pass-account" id="passAccountBtn" aria-label="토스뱅크 계좌번호 1000-4452-3373 복사하기">
+      <button type="button" class="pass-account" id="passAccountBtn" aria-label="토스뱅크 예금주 서영오 계좌번호 1000-4452-3373 복사하기">
         <span class="pass-bank">토스뱅크</span>
-        <span class="pass-account-num" id="passAccountNum">1000-4452-3373</span>
+        <span class="pass-acct-main">
+          <span class="pass-account-num" id="passAccountNum">1000-4452-3373</span>
+          <span class="pass-holder">예금주 <strong>서영오</strong></span>
+        </span>
         <span class="pass-copy-chip" id="passCopyChip">📋 복사</span>
       </button>
       <p class="pass-copy-status" id="passCopyStatus" role="status" aria-live="polite">계좌번호를 누르면 자동으로 복사돼요</p>
