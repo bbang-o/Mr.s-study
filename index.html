@@ -109,10 +109,24 @@
   .brand { min-width: 0; }
 
   .brand-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.35;
+  }
+
+  .brand-kicker-new {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
     color: var(--navy);
+  }
+
+  .brand-kicker-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
   }
 
   .brand-title {
@@ -2495,7 +2509,10 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-kicker">제28~37회 단원별 기출 · 기출 30제 · OX 15제 · 해커스 암기코드</div>
+      <div class="brand-kicker">
+        <span class="brand-kicker-new">38회 시험 대비 최신개정사항 업데이트</span>
+        <span class="brand-kicker-sub">제28~37회 단원별 기출 · 기출 30제 · OX 15제 · 해커스 암기코드</span>
+      </div>
       <h1 class="brand-title">공인중개사 6과목 합격노트</h1>
     </div>
     <button type="button" class="dday-pill" id="ddayBtn" title="시험일 변경">
