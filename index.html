@@ -127,6 +127,30 @@
     font-size: 13px;
   }
 
+  /* Visitor counter */
+  .visit-strip {
+    display: flex;
+    justify-content: flex-end;
+    margin: -8px 0 10px;
+  }
+  .visit-strip[hidden] { display: none; }
+  .visit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .visit-pill b {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin: 0 1px;
+  }
+
   /* Nav Tabs (6 tabs) */
   .nav-tabs {
     display: flex;
@@ -1369,6 +1393,10 @@
       <span class="dday-num" id="ddayText">D-...</span>
     </button>
   </header>
+
+  <div class="visit-strip" id="visitStrip" hidden>
+    <span class="visit-pill" aria-label="방문자 수">👀 <span id="visitTodayWrap" hidden>오늘 <b id="visitToday">0</b>명</span><span id="visitSep" hidden> · </span><span id="visitTotalWrap" hidden>전체 <b id="visitTotal">0</b>명</span></span>
+  </div>
 
   <div class="dday-editor" id="ddayEditor">
     <span style="font-size:13px;font-weight:600;">목표 시험일 설정</span>
@@ -3416,6 +3444,57 @@ if (goUnitBtnEl) {
     switchTab('unit');
   });
 }
+
+/* ===== 방문자 수 (Abacus 카운터, GitHub Pages 웹 버전 전용) ===== */
+(function initVisitorCounter() {
+  const strip = document.getElementById('visitStrip');
+  if (!strip) return;
+  const NS = 'bbang-o.github.io';
+  const BASE = 'https://abacus.jasoncameron.dev';
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const now = new Date();
+  const dateKey = 'mr_s_study_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
+  const totalKey = 'mr_s_study_total';
+
+  const ssGet = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
+
+  // 세션 내 첫 방문이면 hit(+1), 이미 센 세션이면 get(조회만) — 새로고침으로 숫자가 늘지 않게.
+  function count(key) {
+    const flag = 'mr_s_study_counted_' + key;
+    const already = ssGet(flag) === '1';
+    const action = already ? 'get' : 'hit';
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+    const opts = { cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(BASE + '/' + action + '/' + NS + '/' + key + '?_=' + Date.now(), opts)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const v = data && typeof data.value === 'number' ? data.value : NaN;
+        if (!isFinite(v) || v < 0) return null;
+        if (!already) ssSet(flag);
+        return Math.floor(v);
+      })
+      .catch(() => null)
+      .then((v) => { if (timer) clearTimeout(timer); return v; });
+  }
+
+  Promise.all([count(dateKey), count(totalKey)]).then(([today, total]) => {
+    if (today == null && total == null) return; // 실패 시 배지를 조용히 숨긴 채 둠
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    if (today != null) {
+      document.getElementById('visitToday').textContent = fmt(today);
+      document.getElementById('visitTodayWrap').hidden = false;
+    }
+    if (total != null) {
+      document.getElementById('visitTotal').textContent = fmt(total);
+      document.getElementById('visitTotalWrap').hidden = false;
+    }
+    if (today != null && total != null) document.getElementById('visitSep').hidden = false;
+    strip.hidden = false;
+  });
+})();
 
 switchTab(activeTab);
 </script>
