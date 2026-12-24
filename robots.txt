@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bbang-o.github.io/Mr.s-study/sitemap.xml
