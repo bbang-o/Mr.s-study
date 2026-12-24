@@ -2467,7 +2467,7 @@
   var GATE = window.MRS_STUDY_GATE = {
     key: 'mrs_study_gate_v1',
     fixed: 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5',
-    temp: '14c1b24203d7bf6792b66eb0c9e4b689acef3441b3cb841ff972f30bed1862e2'
+    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914'
   };
   try {
     var raw = localStorage.getItem(GATE.key);
@@ -4796,7 +4796,7 @@ if (goUnitBtnEl) {
   const NOCOUNT_KEY = 'mrs_study_nocount';
   const GATE_KEY = 'mrs_study_gate_v1';
   const FIXED_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.fixed) || 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5';
-  const TEMP_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.temp) || '14c1b24203d7bf6792b66eb0c9e4b689acef3441b3cb841ff972f30bed1862e2';
+  const TEMP_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.temp) || 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914';
   const pad2 = (n) => String(n).padStart(2, '0');
   const now = new Date();
   const dateKey = 'mr_s_study_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
@@ -4930,7 +4930,7 @@ switchTab(activeTab);
   var GATE = window.MRS_STUDY_GATE || {
     key: 'mrs_study_gate_v1',
     fixed: 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5',
-    temp: '14c1b24203d7bf6792b66eb0c9e4b689acef3441b3cb841ff972f30bed1862e2'
+    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914'
   };
   var SALT = 'mrs-study-gate-v1:';
   var gate = document.getElementById('gate-screen');
