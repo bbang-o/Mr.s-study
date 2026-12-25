@@ -2521,14 +2521,18 @@
   var GATE = window.MRS_STUDY_GATE = {
     key: 'mrs_study_gate_v1',
     fixed: 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5',
-    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914'
+    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914',
+    pass370: 'c2515e22d7755f4c03f97ff5854b328b5b98f77f1621021d00974847e28f4a81',
+    pass370Exp: '2027-12-30T23:59:59+09:00'
   };
   try {
     var raw = localStorage.getItem(GATE.key);
     if (!raw) return;
     var st = JSON.parse(raw);
     var h = st && st.hash;
-    if (h === GATE.fixed || h === GATE.temp) {
+    /* 370일 이용권(pass370)은 만료시각이 지나면 저장 상태를 지워 다시 잠근다 */
+    var pass370Ok = h === GATE.pass370 && st.exp === GATE.pass370Exp && Date.now() <= Date.parse(GATE.pass370Exp);
+    if (h === GATE.fixed || h === GATE.temp || pass370Ok) {
       document.documentElement.classList.add('gate-ok');
     } else {
       localStorage.removeItem(GATE.key);
@@ -4950,6 +4954,8 @@ if (goUnitBtnEl) {
   const GATE_KEY = 'mrs_study_gate_v1';
   const FIXED_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.fixed) || 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5';
   const TEMP_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.temp) || 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914';
+  const PASS_370_HASH = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.pass370) || 'c2515e22d7755f4c03f97ff5854b328b5b98f77f1621021d00974847e28f4a81';
+  const PASS_370_EXP = (window.MRS_STUDY_GATE && window.MRS_STUDY_GATE.pass370Exp) || '2027-12-30T23:59:59+09:00';
   const pad2 = (n) => String(n).padStart(2, '0');
   const now = new Date();
   const dateKey = 'mr_s_study_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
@@ -4969,12 +4975,13 @@ if (goUnitBtnEl) {
     if (new URLSearchParams(location.search).get('nocount') === '1') lsSet(NOCOUNT_KEY, '1');
   } catch (e) {}
 
-  // 저장된 인증 상태를 해시까지 확인해 'fixed' | 'temp' | null 로 돌려준다.
+  // 저장된 인증 상태를 해시까지 확인해 'fixed' | 'temp' | 'pass370' | null 로 돌려준다.
   function readGateRole() {
     try {
       const st = JSON.parse(lsGet(GATE_KEY) || 'null');
       if (st && st.hash === FIXED_HASH) return 'fixed';
       if (st && st.hash === TEMP_HASH) return 'temp';
+      if (st && st.hash === PASS_370_HASH && st.exp === PASS_370_EXP && Date.now() <= Date.parse(PASS_370_EXP)) return 'pass370';
     } catch (e) {}
     return null;
   }
@@ -5015,7 +5022,7 @@ if (goUnitBtnEl) {
     });
   }
 
-  // 소개용 코드 입장 카운트: 키마다 같은 세션에서 1번만 /hit (nocount 기기는 제외).
+  // 소개용 코드 입장 카운트: role === 'temp'만 집계한다. pass370은 일반 방문자로만 세고 여기 섞지 않는다.
   function hitTempOnce(key) {
     const flag = 'mrs_study_temp_counted_' + key;
     if (ssGet(flag) === '1') return Promise.resolve(null);
@@ -5037,7 +5044,7 @@ if (goUnitBtnEl) {
   // 이미 role === 'temp'로 인증된 방문자가 새 탭/새 세션으로 다시 열면(이 세션에서 아직 안 셌으면) 1회 hit.
   countTempEntry();
 
-  // 소개용 입장 수는 영오님 기기(고정 코드 인증 또는 nocount)에서만 /get 으로 조회해 표시한다.
+  // 소개용 입장 수는 영오님 기기(고정 코드 인증 또는 nocount)에서만 /get 으로 조회해 표시한다. pass370에게는 배지가 보이지 않는다.
   const isOwnerDevice = lsGet(NOCOUNT_KEY) === '1' || readGateRole() === 'fixed';
   const tempWrap = document.getElementById('visitTempWrap');
   const tempP = (isOwnerDevice && tempWrap)
@@ -5083,9 +5090,13 @@ switchTab(activeTab);
   var GATE = window.MRS_STUDY_GATE || {
     key: 'mrs_study_gate_v1',
     fixed: 'dbb9d7bb55fbc487dbed96e948313c775fcd791113291a634454976bfeabbdd5',
-    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914'
+    temp: 'e04f991976e8872d64eea0b2dd835f0b8bc955346399c7da252c8d7f8c989914',
+    pass370: 'c2515e22d7755f4c03f97ff5854b328b5b98f77f1621021d00974847e28f4a81',
+    pass370Exp: '2027-12-30T23:59:59+09:00'
   };
   var SALT = 'mrs-study-gate-v1:';
+  var DEFAULT_ERROR = '참여코드가 맞지 않아요';
+  var PASS_370_EXP_MS = Date.parse(GATE.pass370Exp || '2027-12-30T23:59:59+09:00');
   var gate = document.getElementById('gate-screen');
   var input = document.getElementById('gateInput');
   var errorEl = document.getElementById('gateError');
@@ -5170,16 +5181,19 @@ switchTab(activeTab);
     input.classList.remove('error');
   }
 
-  function showError() {
+  function showError(msg) {
+    errorEl.textContent = msg || DEFAULT_ERROR;
     errorEl.hidden = false;
     input.classList.remove('error');
     void input.offsetWidth; /* 애니메이션 재실행 */
     input.classList.add('error');
   }
 
-  function unlock(role, hash) {
+  function unlock(role, hash, exp) {
     try {
-      localStorage.setItem(GATE.key, JSON.stringify({ role: role, hash: hash }));
+      var st = { role: role, hash: hash };
+      if (exp) st.exp = exp;
+      localStorage.setItem(GATE.key, JSON.stringify(st));
     } catch (e) {}
     document.documentElement.classList.add('gate-ok');
     gate.hidden = true;
@@ -5202,6 +5216,14 @@ switchTab(activeTab);
       } else if (hash === GATE.temp) {
         unlock('temp', GATE.temp);
         if (typeof window.__mrsStudyTempCount === 'function') window.__mrsStudyTempCount();
+      } else if (hash === GATE.pass370) {
+        if (Date.now() <= PASS_370_EXP_MS) {
+          unlock('pass370', GATE.pass370, GATE.pass370Exp);
+        } else {
+          input.value = '';
+          showError('이용 기간이 끝난 참여코드예요');
+          input.focus();
+        }
       } else {
         input.value = '';
         showError();
