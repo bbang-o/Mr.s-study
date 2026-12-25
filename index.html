@@ -1639,36 +1639,39 @@
   }
   .pass-head {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
   .pass-title {
     margin: 0;
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 400;
     line-height: 1.25;
     letter-spacing: -0.01em;
     color: #FDE68A;
+    word-break: keep-all;
+    text-shadow: 0 1px 8px rgba(251, 191, 36, 0.35);
   }
   .pass-head-pill {
     flex-shrink: 0;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    background: rgba(253, 230, 138, 0.16);
-    border: 1px solid rgba(253, 230, 138, 0.45);
-    color: #FDE68A;
-    font-size: 10.5px;
+    background: #E11D48;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
+    font-size: 11px;
     font-weight: 800;
+    letter-spacing: 0.01em;
     white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45);
   }
   .pass-lead {
-    margin: 6px 0 10px;
+    margin: 8px 0 10px;
     font-size: 12px;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
     word-break: keep-all;
   }
   .pass-lead strong {
@@ -1704,13 +1707,40 @@
     font-weight: 700;
     color: rgba(255, 255, 255, 0.85);
   }
+  .pass-plan-old {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.62);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pass-plan-old del {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #FCA5A5;
+  }
+  .pass-plan-off {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #E11D48;
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
   .pass-plan-price {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: #FFFFFF;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   }
   .pass-plan-price small {
     margin-left: 1px;
@@ -1944,9 +1974,9 @@
     }
   }
   @media (max-width: 360px) {
-    .pass-title { font-size: 16.5px; }
+    .pass-title { font-size: 17.5px; }
     .pass-account-num { font-size: 14.5px; }
-    .pass-plan-price { font-size: 19px; }
+    .pass-plan-price { font-size: 20px; }
   }
 
   /* ===== 홈 화면 추가 방법 ===== */
@@ -2722,21 +2752,23 @@
     <!-- 정식 이용권 · 입금 계좌 안내 -->
     <div class="pass-card" role="region" aria-labelledby="passTitle">
       <div class="pass-head">
-        <h2 class="pass-title" id="passTitle">💎 정식 이용권 파격 특가</h2>
-        <span class="pass-head-pill">🏆 가성비 최고</span>
+        <span class="pass-head-pill">⏰ 12월 31일 자정 마감</span>
+        <h2 class="pass-title" id="passTitle">🔥 2026년 12월 31일까지 마지막 특가</h2>
       </div>
-      <p class="pass-lead">교재 한 권 값으로 <strong>6과목 전범위</strong> + <strong>매일 새 기출·OX</strong> + <strong>암기음성</strong>까지! 시중 강의·앱 대비 정말 부담 없는 가격이에요.</p>
+      <p class="pass-lead"><strong>2026년 12월 31일까지만!</strong> 새해 1월 1일부터는 정가로 돌아갑니다. 교재 한 권 값으로 <strong>6과목 전범위</strong> + <strong>매일 새 기출·OX</strong> + <strong>암기음성</strong>까지!</p>
       <div class="pass-plans">
         <div class="pass-plan">
           <span class="pass-plan-name">6개월</span>
-          <span class="pass-plan-price">30,000<small>원</small></span>
-          <span class="pass-plan-sub">월 5,000원 꼴</span>
+          <span class="pass-plan-old"><del>30,000원</del><span class="pass-plan-off">33%↓</span></span>
+          <span class="pass-plan-price">20,000<small>원</small></span>
+          <span class="pass-plan-sub">월 약 3,333원 꼴</span>
         </div>
         <div class="pass-plan popular">
           <span class="pass-pop">⭐ 가장 인기!</span>
           <span class="pass-plan-name">12개월</span>
-          <span class="pass-plan-price">50,000<small>원</small></span>
-          <span class="pass-plan-sub">월 약 4,167원</span>
+          <span class="pass-plan-old"><del>50,000원</del><span class="pass-plan-off">40%↓</span></span>
+          <span class="pass-plan-price">30,000<small>원</small></span>
+          <span class="pass-plan-sub">월 2,500원 꼴</span>
         </div>
       </div>
       <button type="button" class="pass-account" id="passAccountBtn" aria-label="토스뱅크 예금주 서영오 계좌번호 1000-4452-3373 복사하기">
