@@ -1621,6 +1621,27 @@
     cursor: pointer;
   }
   .gate-install-link:active { transform: scale(0.98); }
+  .gate-kakao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #FEE500;
+    color: #191919;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    transition: transform 0.1s;
+  }
+  .gate-kakao:active { transform: scale(0.98); }
 
   /* ===== 정식 이용권 · 입금 계좌 안내 ===== */
   .pass-card {
@@ -2526,6 +2547,7 @@
     <p id="gateError" class="gate-error" role="alert" hidden>참여코드가 맞지 않아요</p>
     <button type="button" id="gateSubmit" class="gate-btn">입장하기</button>
     <p class="gate-foot">코드를 모르시면 공유받은 분께 문의해 주세요</p>
+    <a class="gate-kakao" href="https://open.kakao.com/o/sbeAxK2i" target="_blank" rel="noopener noreferrer">💬 참여코드 문의하기 (카카오톡)</a>
     <button type="button" class="gate-install-link" data-open-install-guide>📱 바탕화면에 앱처럼 추가하는 방법</button>
   </div>
 </div>
