@@ -2606,8 +2606,8 @@
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <nav class="nav-tabs" role="tablist">
-      <button type="button" class="nav-btn" data-tab="roadmap">로드맵</button>
-      <button type="button" class="nav-btn active" data-tab="home">오늘 · 현황</button>
+      <button type="button" class="nav-btn active" data-tab="roadmap">로드맵</button>
+      <button type="button" class="nav-btn" data-tab="home">오늘 · 현황</button>
       <button type="button" class="nav-btn" data-tab="ssok">쏙쏙노트</button>
       <button type="button" class="nav-btn" data-tab="quiz">기출 30제</button>
       <button type="button" class="nav-btn" data-tab="unit">단원별 문제</button>
@@ -2624,7 +2624,7 @@
   </div>
 
   <!-- ROADMAP PANEL -->
-  <section class="panel" id="panel-roadmap">
+  <section class="panel active" id="panel-roadmap">
     <div class="dict-hero" style="padding-bottom:10px;">
       <div class="dict-pill">🗺️ 공인중개사 합격 전체 지도</div>
       <h2 class="dict-hero-title">한눈에 보는 6과목 공부 로드맵</h2>
@@ -2688,7 +2688,7 @@
   </section>
 
   <!-- HOME PANEL -->
-  <section class="panel active" id="panel-home">
+  <section class="panel" id="panel-home">
     <!-- 정식 이용권 · 입금 계좌 안내 -->
     <div class="pass-card" role="region" aria-labelledby="passTitle">
       <div class="pass-head">
@@ -3029,7 +3029,9 @@ document.getElementById('ddaySave').addEventListener('click', () => {
   }
 });
 
-let activeTab = sessionStorage.getItem('activeTab') || 'home';
+/* 첫 접속 기본 화면은 로드맵. 기본값 변경 전 세션에 저장된 'activeTab' 값은 무시하려고 키를 나눴다. */
+const TAB_KEY = 'activeTab_v2';
+let activeTab = sessionStorage.getItem(TAB_KEY) || 'roadmap';
 let quizSubj = sessionStorage.getItem('quizSubj') || 'hak';
 let quizFilter = sessionStorage.getItem('quizFilter') || 'all';
 let oxSubj = sessionStorage.getItem('oxSubj') || 'hak';
@@ -3042,7 +3044,7 @@ let termQuery = '';
 
 function switchTab(tab) {
   activeTab = tab;
-  sessionStorage.setItem('activeTab', tab);
+  sessionStorage.setItem(TAB_KEY, tab);
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
   renderAll();
